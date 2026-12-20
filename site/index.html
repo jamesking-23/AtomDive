@@ -37,6 +37,15 @@
 .sc p{margin:16px 0 0;font-size:18px;line-height:1.5;max-width:440px;font-weight:500}
 .sc .go{display:inline-flex;gap:10px;align-items:center;margin-top:28px;font-weight:800}
 .sc .im{background:var(--pc);display:flex;align-items:center;justify-content:center;--mh:calc(76vh*.84)}
+.tlh h2{color:#d90000}
+.tl{position:relative;padding-left:60px;max-width:900px;--tc:#d90000}
+.tl .ln{position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl .ln i{position:absolute;inset:0;background:var(--tc);transform-origin:top;transform:scaleY(0)}
+.ti{position:relative;padding:0 0 9vh}
+.ti::before{content:"";position:absolute;left:-50px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--tc)}
+.ti small{font:700 13px var(--mono);color:var(--tc);letter-spacing:.04em}
+.ti h3{margin:8px 0 10px;font-size:clamp(34px,4vw,64px);line-height:.9}
+.ti p{margin:0;font-size:18px;line-height:1.55;color:var(--muted);max-width:520px}
 .say{font-size:clamp(30px,4vw,66px);line-height:1.08;font-weight:700;letter-spacing:-.03em;margin:0;max-width:1200px}
 .say em{font-style:normal;background:#fcdc04;padding:0 .12em;border-radius:.12em}
 .dusk{height:100vh;min-height:620px;position:relative;overflow:hidden;color:#fff6dc}
@@ -75,6 +84,16 @@
   <div class="hd"><h2 class="x" data-split>Selected work</h2><p data-reveal>Tap a project to see the full story.</p></div>
   <div class="stack" id="stack"></div>
 </div></section>
+
+<section class="sec wrap" id="process">
+  <div class="hd tlh"><h2 class="x" data-split>From idea to launch</h2></div>
+  <div class="tl" id="tl"><div class="ln"><i id="tli"></i></div>
+    <div class="ti" data-reveal><small>STAGE 1</small><h3 class="x">Talk</h3><p>A WhatsApp chat, then a call. We learn the business and the people it serves.</p></div>
+    <div class="ti" data-reveal><small>STAGE 2</small><h3 class="x">Prototype</h3><p>Clickable screens you can put in front of real users before we write production code.</p></div>
+    <div class="ti" data-reveal><small>STAGE 3</small><h3 class="x">Build</h3><p>Weekly demos, a shared board, and code you own outright.</p></div>
+    <div class="ti" data-reveal style="padding-bottom:0"><small>STAGE 4</small><h3 class="x">Support</h3><p>Monitoring, fixes and new features long after launch.</p></div>
+  </div>
+</section>
 
 <section class="sec wrap">
   <span class="eye">~/about</span>
@@ -120,6 +139,7 @@
     ready: () => {
       hero.bind(document.getElementById('top'));
       G.to(dusk, { scroll: 1, ease: 'none', scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+      G.to('#tli', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#tl', start: 'top 70%', end: 'bottom 60%', scrub: true } });
       const cards = [...stack.querySelectorAll('.sc')];
       cards.forEach((c, i) => {
         if (i === cards.length - 1) return;
