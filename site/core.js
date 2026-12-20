@@ -133,7 +133,7 @@
     // WhatsApp button
     if (o.fab !== false) {
       const f = document.createElement('a');
-      f.className = 'fab'; f.href = WA; f.target = '_blank'; f.rel = 'noopener';
+      f.className = 'fab'; f.href = 'https://wa.me/256784119867'; f.target = '_blank'; f.rel = 'noopener';
       f.innerHTML = waIcon + '<span>Chat with us</span>';
       document.body.appendChild(f);
       addEventListener('scroll', () => f.classList.toggle('on', scrollY > innerHeight * 0.8), { passive: true });
