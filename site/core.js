@@ -199,9 +199,10 @@
       x.focus({ preventScroll: true });
       if (!has || reduce) { bg.style.clipPath = 'none'; return; }
       busy = true;
-      G.set(sc, { opacity: 1 });
+      // keep the case study hidden until its background has covered the page, so the two never overlap
+      G.set(sc, { opacity: 0 });
       G.fromTo(bg, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.05, ease: 'expo.inOut', onComplete: () => { busy = false; } });
-      G.delayedCall(0.55, animIn);
+      G.delayedCall(0.8, () => { G.set(sc, { opacity: 1 }); animIn(); });
     };
     const close = () => {
       if (!ov.classList.contains('open') || busy) return;
