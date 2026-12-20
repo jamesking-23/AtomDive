@@ -93,3 +93,14 @@ button{font:inherit;color:inherit}
 
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 .ov-live{display:inline-block;margin:0 0 5vh;padding:14px 24px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none}
+/* product screenshots */
+.shot{position:relative;width:88%;max-width:900px;container-type:inline-size}
+.shot.has-p{width:80%;margin-right:6%}
+.shot-d{border-radius:1.4cqw;overflow:hidden;background:#fff;box-shadow:0 3cqw 8cqw rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08)}
+.shot-bar{height:4.2cqw;background:#ececef;display:flex;align-items:center;gap:.9cqw;padding:0 1.6cqw;font:500 1.6cqw/1 system-ui,sans-serif;color:#777}
+.shot-bar i{width:1.2cqw;height:1.2cqw;border-radius:50%;background:#cfcfd4}
+.shot-bar span{margin-left:1.6cqw;background:#fff;border-radius:2cqw;padding:.7cqw 2.4cqw}
+.shot-d img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.shot-p{position:absolute;right:-9%;bottom:-10%;width:24%;border-radius:4cqw;background:#0b0b0c;padding:.9cqw;box-shadow:0 3cqw 8cqw rgba(0,0,0,.45)}
+.shot-p img{display:block;width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top;border-radius:3.2cqw}
+.sc .im .shot{width:92%}.sc .im .shot.has-p{width:84%}
