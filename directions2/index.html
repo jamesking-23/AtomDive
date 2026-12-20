@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>~/atomstudio — 10 more directions</title>
+<meta name="claude:search" content="AtomStudio website design directions: round 2, ten full-site prototypes that all open with the Pearl-style layered-hills intro (Savanna, Dusk, Nile, Highlands, Midnight, Clay, Ember, Equator, Bloom, Harvest) for a Kampala software company">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@700&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0a0a0a;color:#f2f2f2;font:14px/1.3 Inter,system-ui,sans-serif;overflow:hidden}
+.bar{position:fixed;inset:0 0 auto;height:58px;display:flex;align-items:center;gap:14px;padding:0 12px 0 18px;background:#0a0a0a;border-bottom:1px solid #1d1d1d;z-index:2}
+.logo{font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.lm{font-family:'JetBrains Mono',monospace;font-weight:700}.lm b{color:#ff7a45}
+.tabs{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0;-webkit-mask:linear-gradient(90deg,#000 92%,transparent);mask:linear-gradient(90deg,#000 92%,transparent)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:none;color:#8a8a8a;font:inherit;font-weight:500;padding:9px 14px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .3s,color .3s}
+.tabs button:hover{color:#fff;background:#171717}
+.tabs button[aria-selected=true]{background:#fff;color:#0a0a0a}
+.tabs button span{font-size:11px;opacity:.55;font-variant-numeric:tabular-nums}
+.tabs button i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.acts{display:flex;gap:6px}
+.acts button,.acts a{border:1px solid #262626;background:none;color:#ddd;font:inherit;padding:9px 12px;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.acts button:hover,.acts a:hover{background:#171717}
+.desc{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:3;background:rgba(10,10,10,.86);backdrop-filter:blur(14px);border:1px solid #262626;padding:12px 16px 12px 18px;border-radius:16px;display:flex;align-items:center;gap:14px;max-width:min(720px,calc(100vw - 24px));transition:opacity .5s,transform .5s}
+.desc.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+.desc b{display:block;font-size:15px;margin-bottom:2px}
+.desc p{margin:0;color:#a3a3a3;font-size:13px}
+.desc button{border:0;background:#1f1f1f;color:#ccc;width:28px;height:28px;border-radius:50%;cursor:pointer;flex:none}
+.stage{position:fixed;inset:58px 0 0;background:#000}
+iframe{width:100%;height:100%;border:0;display:block;background:#000;transition:opacity .35s}
+iframe.fade{opacity:0}
+@media(max-width:700px){.desc{left:12px;right:12px;translate:none;max-width:none}.logo span+span{display:none}.acts .fs{display:none}.desc{bottom:10px}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="logo"><span class="lm"><b>~/</b>atomstudio</span><span> · round 2</span></div>
+  <div class="tabs" role="tablist" id="tabs" aria-label="Design directions"></div>
+  <div class="acts"><a id="newtab" target="_blank" rel="noopener" title="Open this direction on its own">Open ↗</a><button class="fs" id="fs" type="button">Fullscreen</button></div>
+</div>
+<div class="stage"><iframe id="fr" title="Design direction preview"></iframe></div>
+<div class="desc" id="desc"><div><b id="dt"></b><p id="dp"></p></div><button id="dx" type="button" aria-label="Hide description">✕</button></div>
+<script>
+const D = [
+  ['savanna', 'Savanna', '#fcdc04', 'Your Pearl intro, kept as it was. Then panels that open on hover, a sideways project reel and a sunset finale that mirrors the sunrise.'],
+  ['dusk', 'Dusk', '#ff7a45', 'The intro at sunset: the sun sinks as you scroll. Then bold service rows, a staggered project grid and a starry closing section.'],
+  ['nile', 'Nile', '#0a7c86', 'Hills reflected in rippling water. The work is a split screen: the project title stays put while the previews scroll beside it.'],
+  ['highlands', 'Highlands', '#4f8a4a', 'Green tea hills in morning mist. Service cards, an auto-playing project showcase and a timeline that draws itself as you scroll.'],
+  ['midnight', 'Midnight', '#2c3a78', 'A crescent moon over night hills. Projects become a constellation: hover a star to preview, tap to open.'],
+  ['clay', 'Clay', '#b5401f', 'Terracotta hills under sun rays. A magazine-style layout with large project spreads that open up as you scroll.'],
+  ['ember', 'Ember', '#7c7a75', 'Grey hills and an orange sun that matches the logo. Project cards flip over to show details, and the process slides sideways.'],
+  ['equator', 'Equator', '#e0571b', 'The sun crosses the sky along the equator line as you scroll. Then a design-and-engineering split and project strips that expand.'],
+  ['bloom', 'Bloom', '#9a6fe0', 'A jacaranda dawn with drifting purple petals. The projects sit in a card deck that fans out as you scroll.'],
+  ['harvest', 'Harvest', '#ff5a1f', 'Logo-orange hills, then a warm grid of live tiles: the Kampala clock, a WhatsApp chat, a mobile money counter, and project tiles.']
+];
+const tabs = document.getElementById('tabs'), fr = document.getElementById('fr'), desc = document.getElementById('desc');
+tabs.innerHTML = D.map(([id, n, c], i) => `<button role="tab" data-id="${id}" style="--c:${c}" aria-selected="false"><i></i>${n}<span>${String(i + 1).padStart(2, '0')}</span></button>`).join('');
+let hideT;
+const go = id => {
+  const d = D.find(x => x[0] === id) || D[0];
+  tabs.querySelectorAll('button').forEach(b => { const on = b.dataset.id === d[0]; b.setAttribute('aria-selected', on); if (on) b.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' }); });
+  fr.classList.add('fade');
+  setTimeout(() => { fr.src = d[0] + '.html'; }, 200);
+  document.getElementById('newtab').href = d[0] + '.html';
+  document.getElementById('dt').textContent = `${d[1]} · direction ${D.indexOf(d) + 1} of 10`;
+  document.getElementById('dp').textContent = d[3];
+  desc.classList.remove('hide'); clearTimeout(hideT); hideT = setTimeout(() => desc.classList.add('hide'), 9000);
+  if (location.hash.slice(1) !== d[0]) history.replaceState(null, '', '#' + d[0]);
+  try { localStorage.setItem('atom-dir2', d[0]); } catch (e) {}
+};
+fr.addEventListener('load', () => fr.classList.remove('fade'));
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.id); });
+document.getElementById('dx').onclick = () => desc.classList.add('hide');
+document.getElementById('fs').onclick = () => { try { const el = document.querySelector('.stage'); (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen()).catch(() => {}); } catch (e) {} };
+addEventListener('hashchange', () => go(location.hash.slice(1)));
+addEventListener('keydown', e => {
+  if (e.target !== document.body) return;
+  const i = D.findIndex(x => x[0] === location.hash.slice(1));
+  if (e.key === ']' ) go(D[(i + 1) % 10][0]);
+  if (e.key === '[') go(D[(i + 9) % 10][0]);
+});
+let start = location.hash.slice(1);
+if (!start) { try { start = localStorage.getItem('atom-dir2') || ''; } catch (e) {} }
+go(start || 'savanna');
+</script>
+</body>
+</html>

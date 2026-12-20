@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>~/atomstudio — Equator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="core.css"><link rel="stylesheet" href="r2.css">
+<style>
+:root{--bg:#f6f0e2;--ink:#1d2410;--muted:#6c6f55;--line:rgba(29,36,16,.15);--accent:#e0571b;--accent-ink:#f6f0e2;--h-ink:#1d2410;--h-acc:#e0571b;--nav-ink:#1d2410;--go-ink:#f6f0e2;--pl-bg:#1d2410;--pl-ink:#f6f0e2;--ov-bg:#f6f0e2;--ov-ink:#1d2410;--cue:#f6f0e2}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:6vh}
+.hd h2{margin:0;font-size:clamp(46px,7vw,124px);line-height:.88}
+.hd h2 span{color:var(--accent)}
+.hd p{margin:0;max-width:340px;color:var(--muted);font-size:17px}
+.bal{display:grid;grid-template-columns:1fr 1fr;min-height:90vh}
+.bal>div{padding:12vh max(24px,4vw);display:flex;flex-direction:column;justify-content:space-between;gap:6vh}
+.bal .l{background:#1d2410;color:#f6f0e2}
+.bal .r{background:#efe4c8}
+.bal h2{margin:0;font-size:clamp(40px,5vw,88px);line-height:.9}
+.bal .l h2 span{color:#f4b860}.bal .r h2 span{color:var(--accent)}
+.bal ul{list-style:none;margin:0;padding:0}
+.bal li{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:18px 0;border-top:1px solid currentColor;border-color:rgba(127,127,100,.35)}
+.bal li b{font-size:clamp(22px,2vw,32px)}
+.bal li span{font:500 13px var(--mono);opacity:.7;text-align:right}
+.mid{position:relative;text-align:center;padding:5vh 0;font:700 13px var(--mono);letter-spacing:.2em;color:var(--muted)}
+.mid::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--accent);z-index:-1}
+.mid span{background:var(--bg);padding:0 16px}
+.strips{display:flex;flex-direction:column;gap:10px}
+.sp{all:unset;box-sizing:border-box;cursor:pointer;height:110px;border-radius:20px;background:var(--pc);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);overflow:hidden;transition:height 1s var(--ease);color:#fff}
+.sp.on{height:64vh}
+.sp .tx{padding:28px 32px;display:flex;flex-direction:column;justify-content:space-between}
+.sp .t1{display:flex;align-items:baseline;gap:18px}
+.sp h3{margin:0;font-size:clamp(32px,3.6vw,60px);line-height:.9}
+.sp small{font:500 13px var(--mono);opacity:.85}
+.sp p{margin:0;max-width:420px;font-size:18px;line-height:1.5;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .8s var(--ease)}
+.sp.on p{opacity:1;transform:none;transition-delay:.3s}
+.sp .go{font-weight:800;opacity:0;transition:opacity .5s}.sp.on .go{opacity:1;transition-delay:.4s}
+.sp .im{display:flex;align-items:center;justify-content:center;--mh:calc(64vh*.86);opacity:0;transform:translateY(30px);transition:opacity .6s,transform 1s var(--ease)}
+.sp.on .im{opacity:1;transform:none;transition-delay:.2s}
+.sp:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tl{position:relative;padding-left:60px;max-width:900px}
+.tl .ln{position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl .ln i{position:absolute;inset:0;background:var(--accent);transform-origin:top;transform:scaleY(0)}
+.ti{position:relative;padding:0 0 9vh}
+.ti::before{content:"";position:absolute;left:-50px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.ti small{font:700 13px var(--mono);color:var(--accent)}
+.ti h3{margin:8px 0 10px;font-size:clamp(34px,4vw,64px);line-height:.9}
+.ti p{margin:0;font-size:18px;line-height:1.55;color:var(--muted);max-width:520px}
+.cta{background:#1d2410;color:#f6f0e2;padding:18vh 0 14vh;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed rgba(244,184,96,.5)}
+.cta h2{position:relative;margin:0;font-size:clamp(60px,12vw,220px);line-height:.84}
+.cta h2 span{color:#f4b860}
+.cta .wa{position:relative;margin-top:6vh;background:#f4b860;color:#1d2410}
+.cta .ph-note{position:relative}
+@media(max-width:800px){.bal{grid-template-columns:1fr}.sp{grid-template-columns:1fr;height:96px}.sp.on{height:auto}.sp .im{height:0;overflow:hidden}.sp.on .im{height:44vh;--mh:calc(44vh*.86)}.sp p{display:none}.sp.on p{display:block}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="#top" id="lg"></a><div class="nl"><a href="#services">Services</a><a href="#work">Work</a><a class="go" href="#contact">Start a project</a></div></nav>
+
+<header class="hero" id="top"><div class="stick">
+  <canvas id="sc" aria-hidden="true"></canvas>
+  <div class="ht"><h1 class="x" data-intro>Software from<br><span class="r">the equator.</span></h1>
+  <p data-intro-fade>Uganda sits on the line between north and south. AtomStudio sits on the line between great design and solid engineering.</p></div>
+  <div class="cue" data-intro-fade>Scroll to follow the sun<i></i></div>
+</div></header>
+
+<section class="bal" id="services">
+  <div class="l"><div><span class="eye" style="color:#f4b860">~/design · north</span><h2 class="x" data-split>Beautiful<br><span>on the surface.</span></h2></div>
+    <ul><li><b class="x">Product design</b><span>Research, UX, UI</span></li><li><b class="x">Prototypes</b><span>Clickable in days</span></li><li><b class="x">Brand in product</b><span>Type, colour, motion</span></li></ul></div>
+  <div class="r"><div><span class="eye">~/engineering · south</span><h2 class="x" data-split>Solid<br><span>underneath.</span></h2></div>
+    <ul><li><b class="x">Web platforms</b><span>Portals, SaaS</span></li><li><b class="x">Mobile apps</b><span>Android, iOS</span></li><li><b class="x">Payments</b><span>MoMo, Airtel, cards, USSD</span></li></ul></div>
+</section>
+<div class="mid" aria-hidden="true"><span>0° 00′ 00″</span></div>
+
+<section class="sec wrap" id="work" style="padding-top:8vh">
+  <div class="hd"><h2 class="x" data-split>Selected <span>work</span></h2><p data-reveal>Hover a strip to open it up, tap to read the case study. Sample projects for now.</p></div>
+  <div class="strips" id="strips"></div>
+</section>
+
+<section class="sec wrap" style="padding-top:4vh">
+  <div class="hd"><h2 class="x" data-split>From idea <span>to launch</span></h2></div>
+  <div class="tl" id="tl"><div class="ln"><i id="tli"></i></div>
+    <div class="ti" data-reveal><small>WEEK 1</small><h3 class="x">Talk</h3><p>A WhatsApp chat, then a call. We learn the business and the people it serves.</p></div>
+    <div class="ti" data-reveal><small>WEEKS 2–3</small><h3 class="x">Prototype</h3><p>Clickable screens you can put in front of real users before we write production code.</p></div>
+    <div class="ti" data-reveal><small>WEEKS 4+</small><h3 class="x">Build</h3><p>Weekly demos, a shared board, and code you own outright.</p></div>
+    <div class="ti" data-reveal style="padding-bottom:0"><small>ALWAYS</small><h3 class="x">Support</h3><p>Monitoring, fixes and new features long after launch.</p></div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <span class="eye" style="position:relative;color:#f4b860">~/contact</span>
+  <h2 class="x" data-split>Meet us<br><span>in the middle.</span></h2>
+  <a class="wa" id="wa" data-magnetic href="https://wa.me/256700000000" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  <div class="ph-note">+256 700 000 000 (placeholder) · Kampala, Uganda</div>
+</section>
+<footer class="ft"><span id="lg2"></span><span>© 2026 AtomStudio Ltd · Kampala</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="core.js"></script><script src="scene.js"></script>
+<script>
+{
+  const A = window.Atom, G = window.gsap;
+  document.getElementById('lg').innerHTML = A.LOGO; document.getElementById('lg2').innerHTML = A.LOGO;
+  document.getElementById('wa').insertAdjacentHTML('afterbegin', A.waIcon);
+  const strips = document.getElementById('strips');
+  strips.innerHTML = A.P.map((p, i) => `<button class="sp${i ? '' : ' on'}" data-id="${p.id}" style="--pc:${p.color}" data-cursor="Open"><div class="tx"><div class="t1"><h3 class="x">${p.name}</h3><small>${p.type} · ${p.year}</small></div><p>${p.line}. ${p.body}</p><span class="go">Open case study →</span></div><div class="im">${A.mock(p)}</div></button>`).join('');
+  const sps = [...strips.children];
+  const pick = b => sps.forEach(s => s.classList.toggle('on', s === b));
+  sps.forEach(s => { s.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pick(s); }); s.addEventListener('focus', () => pick(s)); });
+  strips.addEventListener('click', e => { const b = e.target.closest('.sp'); if (!b) return; if (b.classList.contains('on')) A.open(b.dataset.id); else pick(b); });
+
+  const hero = A.scene(document.getElementById('sc'), {
+    sky: ['#9fd3e0', '#f6e3b4', '#f4b860'], sun: '#e0571b', path: 'cross', equator: 'rgba(29,36,16,.55)', birds: '#1d2410', glow: 'rgba(255,240,200,.9)',
+    layers: ['#c9b86a', '#9c9a4c', '#6e7a3a', '#465426', '#1d2410'], top: .62, bottom: .9, seed: 17, sunR: .1
+  });
+
+  A.init({
+    brand: A.LOGO, loaderWord: A.LOGO,
+    intro: tl => tl.fromTo(hero, { rise: -.35 }, { rise: 0, duration: 3, ease: 'expo.out' }, 0),
+    ready: () => {
+      hero.bind(document.getElementById('top'));
+      G.to('#tli', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#tl', start: 'top 70%', end: 'bottom 60%', scrub: true } });
+    }
+  });
+}
+</script>
+</body>
+</html>

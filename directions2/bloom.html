@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>~/atomstudio — Bloom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="core.css"><link rel="stylesheet" href="r2.css">
+<style>
+:root{--bg:#f7f1fb;--ink:#24123a;--muted:#7b6a91;--line:rgba(36,18,58,.13);--accent:#6b3fc4;--accent-ink:#f7f1fb;--h-ink:#24123a;--h-acc:#6b3fc4;--nav-ink:#24123a;--go-ink:#f7f1fb;--pl-bg:#b48be8;--pl-ink:#24123a;--ov-bg:#f7f1fb;--ov-ink:#24123a;--cue:#f7f1fb}
+#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:6vh}
+.hd h2{margin:0;font-size:clamp(46px,7vw,124px);line-height:.88}
+.hd h2 span{color:var(--accent)}
+.hd p{margin:0;max-width:340px;color:var(--muted);font-size:17px}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sv{border-radius:32px;padding:30px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,var(--a),var(--b));transition:transform .9s var(--ease),border-radius .9s var(--ease)}
+.sv:hover{transform:translateY(-10px) rotate(-1.5deg);border-radius:60px 32px 60px 32px}
+.sv .pt{width:64px;height:64px}
+.sv b{display:block;font-size:30px;line-height:.95;margin-bottom:10px}
+.sv p{margin:0;line-height:1.5;color:#4a3463}
+.fan{height:340vh;position:relative}
+.fan .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.fan .ttl{position:absolute;top:12vh;left:0;right:0;text-align:center}
+.fan .ttl h2{margin:0;font-size:clamp(46px,7vw,124px);line-height:.88}
+.fan .ttl h2 span{color:var(--accent)}
+.fan .ttl p{margin:12px 0 0;color:var(--muted)}
+.deck{position:relative;width:min(340px,70vw);height:min(470px,62vh);margin-top:16vh}
+.cd{position:absolute;inset:0;border-radius:26px;background:#fff;box-shadow:0 30px 70px rgba(36,18,58,.18);overflow:hidden;transform-origin:50% 160%;cursor:pointer;border:0;padding:0;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;will-change:transform}
+.cd .im{flex:1;background:var(--pc);display:flex;align-items:center;justify-content:center;--mh:calc(min(470px,62vh)*.7)}
+.cd .tx{padding:16px 18px}
+.cd b{font-size:22px}.cd small{display:block;font:500 12px var(--mono);color:var(--muted);margin-top:4px}
+.cd:hover{z-index:10}
+.cta{padding:20vh 0 14vh;text-align:center;background:radial-gradient(60% 70% at 50% 100%,#e4d2fa,var(--bg) 70%)}
+.cta h2{margin:0;font-size:clamp(64px,13vw,240px);line-height:.84}
+.cta h2 span{color:var(--accent)}
+.cta .wa{margin-top:6vh;border-radius:999px}
+@media(max-width:900px){.svc{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.svc{grid-template-columns:1fr}.deck{width:62vw;height:52vh}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="#top" id="lg"></a><div class="nl"><a href="#services">Services</a><a href="#work">Work</a><a class="go" href="#contact">Start a project</a></div></nav>
+
+<header class="hero" id="top"><div class="stick">
+  <canvas id="sc" aria-hidden="true"></canvas><canvas id="petals" aria-hidden="true"></canvas>
+  <div class="ht"><h1 class="x" data-intro>Ideas bloom<br><span class="r">in Kampala.</span></h1>
+  <p data-intro-fade>Like the jacarandas every season, AtomStudio brings ideas to life: web platforms, mobile apps and payment systems for businesses across East Africa.</p></div>
+  <div class="cue" data-intro-fade>Scroll<i></i></div>
+</div></header>
+
+<section class="sec wrap" id="services">
+  <div class="hd"><h2 class="x" data-split>What we <span>grow</span></h2><p data-reveal>Four disciplines, one senior team.</p></div>
+  <div class="svc" data-stagger>
+    <div class="sv" style="--a:#efe2ff;--b:#dcc4fb"><svg class="pt" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#b48be8"/><rect x="18" y="22" width="28" height="20" rx="3" fill="none" stroke="#24123a" stroke-width="2"/></svg><div><b class="x">Web platforms</b><p>Portals, dashboards and SaaS that stay fast under load.</p></div></div>
+    <div class="sv" style="--a:#ffe4f1;--b:#fbc9e2"><svg class="pt" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#f08cc0"/><rect x="24" y="16" width="16" height="32" rx="3" fill="none" stroke="#24123a" stroke-width="2"/></svg><div><b class="x">Mobile apps</b><p>Android and iOS, built for budget phones and 3G.</p></div></div>
+    <div class="sv" style="--a:#e2ecff;--b:#c8d8fb"><svg class="pt" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#8aa8f0"/><rect x="16" y="22" width="32" height="20" rx="3" fill="none" stroke="#24123a" stroke-width="2"/><path d="M16 28h32" stroke="#24123a" stroke-width="2"/></svg><div><b class="x">Payments</b><p>MTN MoMo, Airtel Money, cards and USSD, reconciled.</p></div></div>
+    <div class="sv" style="--a:#fff0dc;--b:#fbdcb4"><svg class="pt" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#f2b66b"/><path d="M32 18c-8 6-8 22 0 28 8-6 8-22 0-28z" fill="none" stroke="#24123a" stroke-width="2"/></svg><div><b class="x">Product design</b><p>Research, prototypes and interfaces people love.</p></div></div>
+  </div>
+</section>
+
+<section class="fan" id="work"><div class="pin">
+  <div class="ttl"><h2 class="x">Fresh <span>work</span></h2><p>Keep scrolling to fan the deck. Tap a card to open it. Sample projects for now.</p></div>
+  <div class="deck" id="deck"></div>
+</div></section>
+
+<section class="cta" id="contact">
+  <span class="eye">~/contact · we reply on WhatsApp</span>
+  <h2 class="x" data-split>Let’s grow<br><span>something.</span></h2>
+  <a class="wa" id="wa" data-magnetic href="https://wa.me/256700000000" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  <div class="ph-note">+256 700 000 000 (placeholder) · Kampala, Uganda</div>
+</section>
+<footer class="ft"><span id="lg2"></span><span>© 2026 AtomStudio Ltd · Kampala</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="core.js"></script><script src="scene.js"></script>
+<script>
+{
+  const A = window.Atom, G = window.gsap;
+  document.getElementById('lg').innerHTML = A.LOGO; document.getElementById('lg2').innerHTML = A.LOGO;
+  document.getElementById('wa').insertAdjacentHTML('afterbegin', A.waIcon);
+  const deck = document.getElementById('deck');
+  deck.innerHTML = A.P.map((p, i) => `<button class="cd" data-id="${p.id}" style="z-index:${6 - i}"><div class="im" style="--pc:${p.color}">${A.mock(p)}</div><div class="tx"><b class="x">${p.name}</b><small>${p.type} · ${p.year} · ${p.line}</small></div></button>`).join('');
+  deck.addEventListener('click', e => { const b = e.target.closest('.cd'); if (b) A.open(b.dataset.id); });
+  const cards = [...deck.children];
+
+  // jacaranda petals drifting over the intro
+  const pc = document.getElementById('petals'), px = pc.getContext('2d');
+  const petals = Array.from({ length: 46 }, () => ({ x: Math.random(), y: Math.random(), r: 4 + Math.random() * 6, v: .0006 + Math.random() * .0012, a: Math.random() * 6, s: (Math.random() - .5) * .02, c: ['#b48be8', '#9a6fe0', '#cfa8f5', '#8c5fd6'][(Math.random() * 4) | 0] }));
+  const drawP = () => {
+    const W = pc.clientWidth, H = pc.clientHeight, d = Math.min(devicePixelRatio, 2);
+    if (pc.width !== Math.round(W * d)) { pc.width = W * d; pc.height = H * d; }
+    px.setTransform(d, 0, 0, d, 0, 0); px.clearRect(0, 0, W, H);
+    petals.forEach(p => {
+      if (!A.reduce) { p.y += p.v; p.x += Math.sin(p.a) * .0008; p.a += .02; if (p.y > 1.05) { p.y = -.05; p.x = Math.random(); } }
+      px.save(); px.translate(p.x * W, p.y * H); px.rotate(p.a); px.scale(1, .55 + Math.sin(p.a * 2) * .3);
+      px.fillStyle = p.c; px.globalAlpha = .85; px.beginPath(); px.ellipse(0, 0, p.r, p.r * .6, 0, 0, 7); px.fill(); px.restore();
+    });
+    requestAnimationFrame(drawP);
+  };
+  requestAnimationFrame(drawP);
+
+  const hero = A.scene(document.getElementById('sc'), {
+    sky: ['#e8d8fb', '#f7d6e8', '#ffd9c2'], sun: '#ffffff', birds: '#24123a', glow: 'rgba(255,240,250,.95)',
+    layers: ['#c7a6ec', '#a37fdc', '#7b56c0', '#553795', '#24123a'], top: .6, bottom: .88, seed: 21, sunX: .78, sunR: .12, sunBase: .62
+  });
+
+  A.init({
+    brand: A.LOGO, loaderWord: A.LOGO,
+    intro: tl => tl.fromTo(hero, { rise: -.35 }, { rise: 0, duration: 3, ease: 'expo.out' }, 0),
+    ready: () => {
+      hero.bind(document.getElementById('top'));
+      const spread = () => Math.min(innerWidth * .34, 470);
+      G.timeline({ scrollTrigger: { trigger: '.fan', start: 'top top', end: 'bottom bottom', scrub: .8, invalidateOnRefresh: true } })
+        .to(cards, { rotate: i => (i - 2.5) * 6, x: i => (i - 2.5) / 2.5 * spread(), y: i => Math.abs(i - 2.5) * 18, ease: 'power2.out', stagger: .04 });
+    }
+  });
+}
+</script>
+</body>
+</html>
