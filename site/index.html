@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atom Dive — Software engineering team in Uganda</title>
+<meta name="description" content="Atom Dive is an engineering team in Uganda that partners with founders to turn ambitious ideas into fast, dependable products that people love to use.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="core.css"><link rel="stylesheet" href="r2.css">
+<style>
+:root{--bg:#fff6dc;--ink:#140d00;--muted:#7a6a45;--line:rgba(20,13,0,.14);--accent:#140d00;--accent-ink:#fcdc04;--pl-bg:#fcdc04;--pl-ink:#140d00;--ov-bg:#fff6dc;--ov-ink:#140d00;--cue:#fff6dc}
+.tick{background:#140d00;color:#fcdc04;overflow:hidden;padding:18px 0;font:700 clamp(18px,2vw,26px) var(--mono)}
+.tick div{display:flex;gap:48px;width:max-content;animation:tk 30s linear infinite}
+.tick b{color:#ff7a45}
+@keyframes tk{to{transform:translateX(-50%)}}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:6vh}
+.hd h2{margin:0;font-size:clamp(46px,7vw,124px);line-height:.88}
+.hd p{margin:0;max-width:340px;color:var(--muted);font-size:17px}
+.acc{display:flex;gap:12px;height:62vh;min-height:440px}
+.pn{flex:1;border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:flex 1s var(--ease);cursor:default;position:relative;color:#140d00}
+.pn.on{flex:3.4}
+.pn:not(.on) h3{writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(26px,2.4vw,40px)}
+.pn n{font:700 14px var(--mono)}
+.pn h3{margin:0;font-size:clamp(30px,3.4vw,58px);line-height:.9;white-space:nowrap}
+.pn p{margin:14px 0 0;max-width:360px;font-size:17px;line-height:1.5;font-weight:500;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .8s var(--ease)}
+.pn.on p{opacity:1;transform:none;transition-delay:.25s}
+.pn .ic{position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.22)}
+.film{height:320vh;position:relative}
+.film .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:#140d00;color:#fff6dc}
+.film .top{display:flex;justify-content:space-between;align-items:end;padding:0 max(24px,4vw);margin-bottom:4vh;gap:20px}
+.film h2{margin:0;font-size:clamp(46px,6vw,104px);line-height:.88;color:#fcdc04}
+.film .ct{font:700 15px var(--mono);color:#ff7a45}
+.track{display:flex;gap:28px;padding:0 max(24px,4vw);width:max-content;will-change:transform}
+.fr{width:min(74vw,980px);height:62vh;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);background:#fff6dc;color:#140d00;border:0;padding:0;text-align:left;cursor:pointer;flex:none}
+.fr .tx{padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between}
+.fr .tx small{font:700 13px var(--mono);color:var(--muted)}
+.fr h3{margin:0;font-size:clamp(36px,4.4vw,76px);line-height:.88}
+.fr p{margin:14px 0 0;font-size:16px;line-height:1.5}
+.fr .go{margin-top:22px;font-weight:800}
+.fr .im{background:var(--pc);display:flex;align-items:center;justify-content:center;--mh:calc(62vh*.86)}
+.bar{height:3px;margin:5vh max(24px,4vw) 0;background:rgba(255,246,220,.16)}.bar i{display:block;height:100%;background:#fcdc04;transform-origin:left;transform:scaleX(0)}
+.say{font-size:clamp(30px,4vw,66px);line-height:1.08;font-weight:700;letter-spacing:-.03em;margin:0;max-width:1200px}
+.say em{font-style:normal;background:#fcdc04;padding:0 .12em;border-radius:.12em}
+.dusk{height:100vh;min-height:620px;position:relative;overflow:hidden;color:#fff6dc}
+.dusk canvas{position:absolute;inset:0;width:100%;height:100%}
+.dusk .in{position:absolute;inset:auto max(24px,4vw) 14vh;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.dusk h2{margin:0;font-size:clamp(66px,13vw,240px);line-height:.82}
+.dusk .wa{background:#fcdc04;color:#140d00}
+.ph-note{line-height:1.6}.ph-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:800px){.acc{flex-direction:column;height:auto}.pn{min-height:150px}.pn p{opacity:1;transform:none}.pn h3,.pn:not(.on) h3{white-space:normal;writing-mode:horizontal-tb;transform:none}.fr{grid-template-columns:1fr;grid-template-rows:auto 1fr;width:84vw}.fr .im{--mh:calc(30vh*.86)}}
+@media (prefers-reduced-motion:reduce){.tick div{animation:none}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="#top" id="lg"></a><div class="nl"><a href="#services">Services</a><a href="#work">Work</a><a class="go" href="#contact">Start a project</a></div></nav>
+
+<header class="hero" id="top"><div class="stick">
+  <canvas id="sc" aria-hidden="true"></canvas>
+  <div class="ht"><h1 class="x" data-intro>Made in Uganda.<br><span class="r">Built for the world.</span></h1>
+  <p data-intro-fade>Atom Dive is an engineering team in Uganda that partners with founders to turn ambitious ideas into fast, dependable products that people love to use.</p></div>
+  <div class="cue" data-intro-fade>Scroll<i></i></div>
+</div></header>
+
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
+
+<section class="sec wrap" id="services">
+  <div class="hd"><h2 class="x" data-split>What we build</h2><p data-reveal>Web and mobile apps, built end to end by one team. Hover a panel to open it.</p></div>
+  <div class="acc" data-stagger>
+    <div class="pn on" tabindex="0" style="background:#fcdc04"><i class="ic"></i><n>01</n><div><h3 class="x">Web apps</h3><p>Platforms, dashboards and SaaS products that load fast, keep working when the connection drops and grow with your users.</p></div></div>
+    <div class="pn" tabindex="0" style="background:#ff9a1f"><i class="ic"></i><n>02</n><div><h3 class="x">Mobile apps</h3><p>Android and iOS apps that run smoothly on everyday phones and patchy networks.</p></div></div>
+    <div class="pn" tabindex="0" style="background:#ff5a2a"><i class="ic"></i><n>03</n><div><h3 class="x">Desktop apps</h3><p>Fast native and Windows software for work that has to run offline, with automatic updates.</p></div></div>
+    <div class="pn" tabindex="0" style="background:#e8d9b0"><i class="ic"></i><n>04</n><div><h3 class="x">Product design</h3><p>From the first idea to the last detail: we cut each product down to what matters, then design interfaces people understand the first time.</p></div></div>
+  </div>
+</section>
+
+<section class="film" id="work"><div class="pin">
+  <div class="top"><h2 class="x">Selected work</h2><span class="ct" id="ct">01 / 04</span></div>
+  <div class="track" id="track"></div>
+  <div class="bar"><i id="fb"></i></div>
+</div></section>
+
+<section class="sec wrap">
+  <span class="eye">~/about</span>
+  <p class="say" data-split>We reduce every product to what matters and finish it with <em>obsessive detail</em>.</p>
+</section>
+
+<section class="dusk" id="contact">
+  <canvas id="sc2" aria-hidden="true"></canvas>
+  <div class="in"><h2 class="x" data-split>Let’s<br>talk.</h2><div><a class="wa" id="wa" data-magnetic href="https://wa.me/256700203841" target="_blank" rel="noopener">Chat on WhatsApp</a><div class="ph-note"><a href="https://wa.me/256700203841" target="_blank" rel="noopener">0700 203 841</a> · <a href="https://wa.me/256784119867" target="_blank" rel="noopener">0784 119 867</a><br>Kampala, Uganda</div></div></div>
+</section>
+<footer class="ft" style="background:#0b0600;color:#a89770;border:0"><span class="logo" style="color:#fff6dc" id="lg2"></span><span>© 2026 Atom Dive · Kampala, Uganda</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="core.js"></script><script src="scene.js"></script>
+<script>
+{
+  const A = window.Atom, G = window.gsap;
+  document.getElementById('lg').innerHTML = A.LOGO; document.getElementById('lg2').outerHTML = A.LOGO.replace('class="logo"', 'class="logo" style="color:#fff6dc"');
+  document.getElementById('wa').insertAdjacentHTML('afterbegin', A.waIcon);
+  const tk = ['web', 'mobile', 'desktop', 'design', 'engineering', 'uganda', 'detail'].map(w => `<span><b>~/</b>${w}</span>`).join('');
+  document.getElementById('tk').innerHTML = tk + tk;
+
+  document.querySelectorAll('.pn').forEach(p => ['pointerenter','focus'].forEach(ev => p.addEventListener(ev, () => { document.querySelectorAll('.pn').forEach(q => q.classList.toggle('on', q === p)); })));
+
+  const track = document.getElementById('track');
+  track.innerHTML = A.P.map((p, i) => `<button class="fr" data-id="${p.id}" data-cursor="Open"><div class="tx"><small>0${i + 1} · ${p.type} · ${p.year}</small><div><h3 class="x">${p.name}</h3><p>${p.line}.</p><div class="go">View project →</div></div></div><div class="im" style="--pc:${p.color}">${A.mock(p)}</div></button>`).join('');
+  track.addEventListener('click', e => { const b = e.target.closest('.fr'); if (b) A.open(b.dataset.id); });
+
+  const hero = A.scene(document.getElementById('sc'), {
+    sky: ['#fcdc04', '#ffc400', '#ff8a00'], sun: '#d90000', birds: '#0b0b0b',
+    layers: ['#f2a900', '#e86a00', '#c42200', '#7a0a00', '#0b0b0b'], top: .6, bottom: .87
+  });
+  const dusk = A.scene(document.getElementById('sc2'), {
+    sky: ['#1a0a2e', '#7a1f3d', '#ff6a2a'], sun: '#fcdc04', path: 'set', birds: '#140d00', glow: 'rgba(255,170,90,.8)',
+    layers: ['#6a1a2a', '#4a1020', '#2a0812', '#0b0600'], top: .66, bottom: .9, seed: 4, sunX: .3
+  });
+
+  A.init({
+    brand: A.LOGO, loaderWord: A.LOGO,
+    intro: tl => tl.fromTo(hero, { rise: -.35 }, { rise: 0, duration: 3, ease: 'expo.out' }, 0),
+    ready: () => {
+      hero.bind(document.getElementById('top'));
+      G.to(dusk, { scroll: 1, ease: 'none', scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+      const ct = document.getElementById('ct'), fb = document.getElementById('fb');
+      G.to(track, {
+        x: () => -(track.scrollWidth - innerWidth), ease: 'none',
+        scrollTrigger: { trigger: '.film', start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true,
+          onUpdate: s => { fb.style.transform = `scaleX(${s.progress})`; const n = A.P.length; ct.textContent = `0${Math.min(n, 1 + Math.floor(s.progress * n))} / 0${n}`; } }
+      });
+    }
+  });
+}
+</script>
+</body>
+</html>
