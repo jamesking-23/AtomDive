@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AtomStudio — Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&family=Inter+Tight:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="core.css">
+<style>
+:root{--bg:#0c0d10;--ink:#e8e6e1;--muted:#7c7f88;--line:#22252c;--accent:#ff7a45;--accent-ink:#0c0d10;--g:#7ee2a8;--b:#8ab4ff;--p:#c792ea;--fd:'Inter Tight',system-ui,sans-serif;--fb:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--pl-bg:#0c0d10;--pl-ink:#ff7a45}
+.pl-n,.pl-w{font-family:var(--mono)}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px max(24px,4vw);font-family:var(--mono);font-size:14px;transition:background .4s}
+nav.scrolled{background:rgba(12,13,16,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav a{text-decoration:none}.nl{display:flex;gap:22px;align-items:center}
+.k{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#15171c;cursor:pointer;color:var(--muted);font-family:var(--mono);font-size:13px}
+.go{background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:8px;font-weight:700}
+.hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:3vw;align-items:center;padding:110px max(24px,4vw) 60px}
+.hero h1{margin:0;font-weight:700;font-size:clamp(44px,6vw,104px);line-height:.92;letter-spacing:-.05em}
+.hero h1 .c{color:var(--accent);font-family:var(--mono);font-weight:800;letter-spacing:-.06em}
+.hero p.l{margin:22px 0 0;color:#a9adb7;font-size:18px;line-height:1.6;max-width:540px}
+.term{margin-top:32px;background:#121419;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.5);font-family:var(--mono);font-size:14px}
+.tb{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}
+.tb i{width:11px;height:11px;border-radius:50%}
+.out{height:230px;overflow-y:auto;padding:14px 16px 4px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.out .o{color:#a9adb7}.out .a{color:var(--accent)}.out .g{color:var(--g)}.out .b{color:var(--b)}
+.out button.lk{background:none;border:0;padding:0;color:var(--b);text-decoration:underline;cursor:pointer;font:inherit}
+.in{display:flex;gap:10px;align-items:center;padding:8px 16px 14px}
+.in label{color:var(--accent)}
+.in input{flex:1;background:none;border:0;outline:none;color:var(--ink);font:16px var(--mono);caret-color:var(--accent);min-height:32px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
+.sugg button{border:1px solid var(--line);background:#181b21;border-radius:6px;padding:7px 10px;color:#a9adb7;font:13px var(--mono);cursor:pointer;transition:border-color .3s,color .3s}
+.sugg button:hover{border-color:var(--accent);color:var(--ink)}
+#ascii{margin:0;font:clamp(6px,.78vw,12px)/1 var(--mono);color:var(--accent);white-space:pre;text-align:center;letter-spacing:.05em;user-select:none;overflow:hidden}
+.sec{padding:14vh max(24px,4vw)}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.hd h2{margin:0;font-weight:700;font-size:clamp(40px,5.4vw,92px);letter-spacing:-.05em;line-height:.92}
+.hd h2 span{font-family:var(--mono);color:var(--accent);font-weight:800}
+.hd p{margin:0;color:var(--muted);font-family:var(--mono);font-size:14px;max-width:380px}
+.man{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.man div{background:var(--bg);padding:30px 26px 36px;transition:background .4s}
+.man div:hover{background:#13151a}
+.man code{font-family:var(--mono);color:var(--accent);font-size:14px}
+.man b{display:block;font-size:26px;letter-spacing:-.03em;margin:22px 0 10px}
+.man p{margin:0;color:#a9adb7}
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:18px}
+.repo{background:#121419;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;cursor:pointer;padding:0;color:inherit;transition:border-color .4s,transform .7s var(--ease)}
+.repo:hover{border-color:var(--accent);transform:translateY(-6px)}
+.repo .pv{height:280px;background:var(--pc);display:flex;align-items:center;justify-content:center;gap:5%;overflow:hidden;--mh:calc(280px*.86)}
+.repo .mt{padding:18px 20px 22px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.repo .mt b{display:block;font-family:var(--fd);font-size:26px;color:var(--ink);letter-spacing:-.03em;margin:6px 0}
+.cg{display:flex;gap:3px;margin-top:14px}.cg i{width:9px;height:9px;border-radius:2px;background:var(--line)}
+.cta{padding:18vh max(24px,4vw);text-align:center;border-top:1px solid var(--line)}
+.cta h2{margin:0;font:800 clamp(40px,8vw,140px)/.95 var(--mono);letter-spacing:-.06em}
+.cta h2 span{color:var(--accent)}
+.wa{display:inline-flex;align-items:center;gap:12px;margin-top:6vh;background:var(--accent);color:var(--accent-ink);padding:20px 32px;border-radius:10px;text-decoration:none;font-weight:700;font-size:18px}
+.wa svg{width:22px;height:22px}
+.cta small{display:block;margin-top:16px;color:var(--muted);font-family:var(--mono);font-size:13px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:24px max(24px,4vw);border-top:1px solid var(--line);color:var(--muted);font:13px var(--mono)}
+.pal{position:fixed;inset:0;z-index:1100;display:none;align-items:flex-start;justify-content:center;padding-top:16vh;background:rgba(6,7,9,.6);backdrop-filter:blur(6px)}
+.pal.on{display:flex}
+.pal-b{width:min(620px,92vw);background:#14161b;border:1px solid #2c3038;border-radius:14px;box-shadow:0 40px 100px rgba(0,0,0,.6);overflow:hidden;font-family:var(--mono)}
+.pal-b input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 20px;color:var(--ink);font:16px var(--mono);outline:none}
+.pal-b ul{list-style:none;margin:0;padding:8px;max-height:50vh;overflow:auto}
+.pal-b li button{width:100%;display:flex;justify-content:space-between;gap:12px;background:none;border:0;border-radius:8px;padding:12px 14px;color:var(--ink);font:14px var(--mono);cursor:pointer;text-align:left}
+.pal-b li button.sel,.pal-b li button:hover{background:#1f232a}
+.pal-b li span{color:var(--muted)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}#ascii{order:-1;font-size:1.5vw}.nl a:not(.go){display:none}}
+</style>
+</head>
+<body>
+<nav><a href="#top" style="font-weight:800"><span style="color:var(--accent)">~/</span>atomstudio</a>
+  <div class="nl"><a href="#work">./work</a><a href="#services">./services</a><button class="k" id="kbtn" type="button">⌘K</button><a class="go" href="https://wa.me/256700000000" target="_blank" rel="noopener">whatsapp</a></div></nav>
+
+<header class="hero" id="top">
+  <div>
+    <h1 data-intro>We write the code<br>that runs <span class="c">Kampala.</span></h1>
+    <p class="l" data-intro-fade>AtomStudio is an engineering-first software studio. Web platforms, mobile apps and payment integrations, tested, documented and maintained.</p>
+    <div class="term" data-intro-fade>
+      <div class="tb"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:8px">guest@atomstudio — zsh</span></div>
+      <div class="out" id="out" aria-live="polite"></div>
+      <form class="in" id="form" autocomplete="off"><label for="cmd">❯</label><input id="cmd" placeholder="type help and press enter" spellcheck="false" aria-label="Terminal command"></form>
+      <div class="sugg" id="sugg"><button type="button">help</button><button type="button">work</button><button type="button">open sokopay</button><button type="button">services</button><button type="button">whatsapp</button></div>
+    </div>
+  </div>
+  <pre id="ascii" aria-hidden="true"></pre>
+</header>
+
+<section class="sec" id="services">
+  <div class="hd"><h2 data-split><span>man</span> atomstudio</h2><p data-reveal>Four disciplines. One repository. Zero hand-offs.</p></div>
+  <div class="man" data-stagger>
+    <div><code>atom web</code><b>Web platforms</b><p>Portals, dashboards and SaaS that stay fast under load.</p></div>
+    <div><code>atom mobile</code><b>Mobile apps</b><p>Android and iOS, built for budget phones and 3G.</p></div>
+    <div><code>atom pay</code><b>Payments</b><p>MTN MoMo, Airtel Money, cards and USSD, reconciled.</p></div>
+    <div><code>atom design</code><b>Product design</b><p>Research, prototypes and interfaces before code.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="work" style="padding-top:0">
+  <div class="hd"><h2 data-split><span>ls</span> ./work</h2><p data-reveal>Click a project, or type open &lt;name&gt; in the terminal.<br>Sample projects — swap in your real work.</p></div>
+  <div class="repos" id="repos"></div>
+</section>
+
+<section class="cta" id="contact">
+  <h2 data-split>git commit -m<br><span>"your idea"</span></h2>
+  <a class="wa" data-magnetic href="https://wa.me/256700000000" target="_blank" rel="noopener" id="wa">Chat on WhatsApp</a>
+  <small>+256 700 000 000 (placeholder) · Kampala, Uganda</small>
+</section>
+<footer><span>© 2026 AtomStudio Ltd</span><span>Kampala, Uganda</span><span>Press ⌘K anywhere</span></footer>
+
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Command palette"><div class="pal-b"><input id="pq" placeholder="Search projects, sections, actions…" aria-label="Search commands"><ul id="pl"></ul></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="core.js"></script>
+<script>
+{
+  const A = window.Atom;
+  document.getElementById('wa').insertAdjacentHTML('afterbegin', A.waIcon);
+  document.getElementById('repos').innerHTML = A.P.map(p => `<button class="repo" data-project="${p.id}" data-cursor="Open">
+    <div class="pv" style="--pc:${p.color}">${A.mock(p)}</div>
+    <div class="mt">atomstudio/${p.name.toLowerCase().replace(/\s/g, '-')}<b>${p.name}</b>${p.line}<div class="cg">${Array.from({ length: 30 }, (_, i) => `<i style="${(i * 7 + p.name.length) % 5 > 1 ? `background:${p.color};opacity:${.3 + ((i * 13) % 7) / 10}` : ''}"></i>`).join('')}</div></div></button>`).join('');
+
+  // interactive terminal
+  const out = document.getElementById('out'), cmd = document.getElementById('cmd');
+  const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const print = (html) => { out.insertAdjacentHTML('beforeend', html + '\n'); out.scrollTop = out.scrollHeight; };
+  const slug = n => n.toLowerCase().replace(/\s/g, '');
+  const go = id => { const t = document.getElementById(id); if (A.lenis) A.lenis.scrollTo(t, { duration: 1.6, offset: -40 }); else t.scrollIntoView(); };
+  const cmds = {
+    help: () => print('<span class="o">commands:</span>\n  <span class="b">work</span>          list projects\n  <span class="b">open</span> &lt;name&gt;   open a case study\n  <span class="b">services</span>      what we do\n  <span class="b">about</span>         who we are\n  <span class="b">whatsapp</span>      chat with us\n  <span class="b">clear</span>         clear the screen'),
+    work: () => print(A.P.map(p => `  <button class="lk" type="button" data-open="${p.id}">${slug(p.name).padEnd(14)}</button><span class="o">${p.type.toLowerCase()} · ${p.year}</span>`).join('\n')),
+    services: () => { print('<span class="g">✓</span> web  <span class="g">✓</span> mobile  <span class="g">✓</span> payments  <span class="g">✓</span> design'); go('services'); },
+    about: () => print('<span class="o">AtomStudio Ltd — software development company, Kampala, Uganda.\nFounder-led. Engineering-first. Ships weekly.</span>'),
+    whatsapp: () => { print('<span class="g">opening WhatsApp…</span> <span class="o">+256 700 000 000 (placeholder)</span>'); window.open(A.WA, '_blank', 'noopener'); },
+    contact: () => cmds.whatsapp(),
+    clear: () => { out.innerHTML = ''; },
+    ls: () => cmds.work(), sudo: () => print('<span class="a">nice try.</span> <span class="o">but we do like ambitious people. type whatsapp.</span>')
+  };
+  const run = (raw) => {
+    const v = raw.trim(); if (!v) return;
+    print(`<span class="a">❯</span> ${esc(v)}`);
+    const [c, ...rest] = v.toLowerCase().split(/\s+/);
+    if (c === 'open' || c === 'cd') {
+      const q = rest.join('');
+      const p = A.P.find(p => slug(p.name).startsWith(q) || p.id === q);
+      if (p) { print(`<span class="g">opening ${p.name}…</span>`); setTimeout(() => A.open(p.id), 300); }
+      else print('<span class="o">no such project. try</span> <span class="b">work</span>');
+    } else if (cmds[c]) cmds[c]();
+    else print(`<span class="o">command not found: ${esc(c)}. try</span> <span class="b">help</span>`);
+  };
+  document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); run(cmd.value); cmd.value = ''; });
+  document.getElementById('sugg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) run(b.textContent); });
+  out.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) A.open(b.dataset.open); });
+  const boot = ['<span class="o">atomstudio v2026.12 — booting</span>', '<span class="g">✓</span> <span class="o">design system loaded</span>', '<span class="g">✓</span> <span class="o">payments online (momo, airtel, card)</span>', '<span class="g">✓</span> <span class="o">ready.</span> type <span class="b">help</span> or tap a suggestion below'];
+
+  // ascii atom
+  const pre = document.getElementById('ascii');
+  const C = 92, R = 46, chars = '.,-~:;=!*#$@';
+  let rA = 0, rB = 0, mxr = 0, myr = 0;
+  addEventListener('mousemove', e => { mxr = (e.clientX / innerWidth - .5); myr = (e.clientY / innerHeight - .5); });
+  const sph = [];
+  for (let i = 0; i < 900; i++) { const u = Math.random() * 2 - 1, t = Math.random() * 6.283, s = Math.sqrt(1 - u * u); sph.push([s * Math.cos(t), s * Math.sin(t), u]); }
+  const frame = (time) => {
+    const buf = new Array(C * R).fill(' '), zb = new Float32Array(C * R);
+    const t = A.reduce ? 0 : time / 1000;
+    rA += ((myr * .8) - rA) * .05; rB = t * .35 + mxr * 1.2;
+    const cA = Math.cos(rA + .35), sA = Math.sin(rA + .35), cB = Math.cos(rB), sB = Math.sin(rB);
+    const plot = (x, y, z, nx, ny, nz, boost) => {
+      let y1 = y * cA - z * sA, z1 = y * sA + z * cA; let ny1 = ny * cA - nz * sA, nz1 = ny * sA + nz * cA;
+      let x2 = x * cB + z1 * sB, z2 = -x * sB + z1 * cB; let nx2 = nx * cB + nz1 * sB, nz2 = -nx * sB + nz1 * cB;
+      const zz = z2 + 6, ooz = 1 / zz;
+      const xp = Math.floor(C / 2 + 60 * ooz * x2 * 1.05), yp = Math.floor(R / 2 - 30 * ooz * y1);
+      if (xp < 0 || xp >= C || yp < 0 || yp >= R) return;
+      const L = nx2 * .3 + ny1 * .7 - nz2 * .65 + boost;
+      const o = xp + C * yp;
+      if (ooz > zb[o]) { zb[o] = ooz; buf[o] = chars[Math.max(0, Math.min(11, Math.floor((L + .4) * 8)))]; }
+    };
+    for (let r = 0; r < 3; r++) {
+      const tilt = r * 2.0944, ct = Math.cos(tilt), st = Math.sin(tilt), lean = 1.15, cl = Math.cos(lean), sl = Math.sin(lean);
+      for (let th = 0; th < 6.283; th += .028) {
+        const ec = Math.cos(th), es = Math.sin(th);
+        const ex = Math.abs(Math.sin(th * 1 - t * (1.4 + r * .3))) > .985 ? .32 : .09;
+        for (let ph = 0; ph < 6.283; ph += .6) {
+          const tx = ec * (2.6 + ex * Math.cos(ph)), ty = es * (.95 + ex * Math.cos(ph)), tz = ex * Math.sin(ph);
+          const nx0 = ec * Math.cos(ph), ny0 = es * Math.cos(ph), nz0 = Math.sin(ph);
+          const rot = (X, Y, Z) => { const y = Y * cl - Z * sl, z = Y * sl + Z * cl; return [X * ct - y * st, X * st + y * ct, z]; };
+          const p = rot(tx, ty, tz), n = rot(nx0, ny0, nz0);
+          plot(p[0], p[1], p[2], n[0], n[1], n[2], ex > .1 ? .6 : 0);
+        }
+      }
+    }
+    const pr = .62 + Math.sin(t * 2) * .03;
+    sph.forEach(s => plot(s[0] * pr, s[1] * pr, s[2] * pr, s[0], s[1], s[2], .15));
+    let str = '';
+    for (let y = 0; y < R; y++) str += buf.slice(y * C, y * C + C).join('') + '\n';
+    pre.textContent = str;
+    if (!A.reduce) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+
+  // command palette
+  const pal = document.getElementById('pal'), pq = document.getElementById('pq'), pl = document.getElementById('pl');
+  const items = [
+    ...A.P.map(p => ({ t: 'Open ' + p.name, s: p.type, f: () => A.open(p.id) })),
+    { t: 'Go to services', s: 'section', f: () => go('services') }, { t: 'Go to work', s: 'section', f: () => go('work') },
+    { t: 'Chat on WhatsApp', s: 'action', f: () => window.open(A.WA, '_blank', 'noopener') }, { t: 'Back to top', s: 'section', f: () => go('top') }
+  ];
+  let sel = 0, vis = items;
+  const render = () => { const q = pq.value.toLowerCase(); vis = items.filter(i => i.t.toLowerCase().includes(q)); sel = Math.min(sel, Math.max(0, vis.length - 1)); pl.innerHTML = vis.map((i, n) => `<li><button type="button" class="${n === sel ? 'sel' : ''}" data-i="${n}">${esc(i.t)}<span>${esc(i.s)}</span></button></li>`).join(''); };
+  const openPal = () => { pal.classList.add('on'); pq.value = ''; sel = 0; render(); pq.focus(); if (A.lenis) A.lenis.stop(); };
+  const closePal = () => { pal.classList.remove('on'); if (A.lenis) A.lenis.start(); };
+  const pick = (n) => { const i = vis[n]; closePal(); if (i) setTimeout(i.f, 120); };
+  addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.classList.contains('on') ? closePal() : openPal(); }
+    if (!pal.classList.contains('on')) return;
+    if (e.key === 'Escape') closePal();
+    if (e.key === 'ArrowDown') { sel = (sel + 1) % vis.length; render(); e.preventDefault(); }
+    if (e.key === 'ArrowUp') { sel = (sel - 1 + vis.length) % vis.length; render(); e.preventDefault(); }
+    if (e.key === 'Enter') pick(sel);
+  });
+  pq.addEventListener('input', () => { sel = 0; render(); });
+  pl.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) pick(+b.dataset.i); });
+  pal.addEventListener('click', e => { if (e.target === pal) closePal(); });
+  document.getElementById('kbtn').addEventListener('click', openPal);
+
+  A.init({ loaderWord: '$ atom boot', ready: () => { boot.forEach((l, i) => setTimeout(() => print(l), 250 + i * 380)); } });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AtomStudio — Bento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..800&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="core.css">
+<style>
+:root{--bg:#0b0b0d;--ink:#f2f2ee;--muted:#8d8d93;--line:rgba(255,255,255,.08);--accent:#c8ff3e;--accent-ink:#0b0b0d;--fd:'DM Sans',system-ui,sans-serif;--fb:'DM Sans',system-ui,sans-serif;--pl-bg:#c8ff3e;--pl-ink:#0b0b0d;--tile:#141417}
+body{font-family:var(--fb)}
+.mono{font-family:'DM Mono',monospace}
+nav{position:fixed;top:16px;left:50%;translate:-50% 0;z-index:50;display:flex;gap:6px;align-items:center;padding:6px;border-radius:999px;background:rgba(20,20,23,.7);backdrop-filter:blur(18px);border:1px solid var(--line)}
+nav a{text-decoration:none;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);transition:color .3s,background .3s}
+nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+nav .brand{color:var(--ink);font-weight:700;display:flex;align-items:center;gap:8px}
+nav .brand i{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+nav .go{background:var(--accent);color:var(--accent-ink)}nav .go:hover{background:var(--accent);color:var(--accent-ink)}
+main{padding:96px max(14px,2vw) 0}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;grid-auto-rows:minmax(120px,auto)}
+.t{position:relative;background:var(--tile);border-radius:26px;padding:26px;overflow:hidden;isolation:isolate;transform-style:preserve-3d;will-change:transform}
+.t::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(420px circle at var(--x,-999px) var(--y,-999px),rgba(200,255,62,.85),transparent 42%),linear-gradient(var(--line),var(--line));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3}
+.t::after{content:"";position:absolute;inset:0;background:radial-gradient(600px circle at var(--x,-999px) var(--y,-999px),rgba(200,255,62,.06),transparent 40%);pointer-events:none;z-index:-1}
+.lb{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;display:flex;justify-content:space-between;gap:10px}
+.lb .dot{display:inline-flex;align-items:center;gap:6px;color:var(--accent)}.lb .dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.25}}
+.hero{grid-column:span 7;grid-row:span 3;display:flex;flex-direction:column;justify-content:space-between;min-height:560px;background:radial-gradient(120% 90% at 100% 0%,#1f2a10,var(--tile) 55%)}
+.hero h1{margin:0;font-weight:600;font-size:clamp(48px,6.4vw,112px);line-height:.92;letter-spacing:-.055em}
+.hero h1 span.g{color:var(--accent)}
+.hero p{margin:22px 0 0;max-width:460px;color:var(--muted);font-size:18px;line-height:1.55}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.b1,.b2{display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:999px;text-decoration:none;font-weight:600}
+.b1{background:var(--accent);color:var(--accent-ink)}.b1 svg{width:20px;height:20px}
+.b2{border:1px solid rgba(255,255,255,.16)}
+.clock{grid-column:span 5;grid-row:span 1;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:180px}
+.clock svg{width:120px;height:120px;flex:none}
+.clock .tm{font-size:clamp(40px,4vw,64px);font-weight:300;letter-spacing:-.04em;line-height:1}
+.clock .st{color:var(--muted);margin-top:8px;font-size:14px}
+.chat{grid-column:span 3;grid-row:span 2;display:flex;flex-direction:column;gap:10px;cursor:pointer;background:#0f1a13}
+.msgs{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.bb{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.4;opacity:0;transform:translateY(10px) scale(.96);transform-origin:left bottom}
+.bb.me{align-self:flex-end;background:#25d366;color:#04210f;border-bottom-right-radius:4px;transform-origin:right bottom}
+.bb.us{background:#1f2b23;border-bottom-left-radius:4px}
+.bb.typ{display:flex;gap:4px;padding:14px}.bb.typ i{width:7px;height:7px;border-radius:50%;background:#8fb79b;animation:ty 1s infinite}.bb.typ i:nth-child(2){animation-delay:.15s}.bb.typ i:nth-child(3){animation-delay:.3s}
+@keyframes ty{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.chart{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.chart canvas{width:100%;flex:1;min-height:140px;margin-top:14px}
+.chart .n{font-size:38px;font-weight:600;letter-spacing:-.04em;margin-top:10px}
+.atomt{grid-column:span 3;grid-row:span 1;display:grid;place-items:center;perspective:700px;min-height:220px}
+.a3{width:130px;height:130px;margin-top:20px;position:relative;transform-style:preserve-3d}
+.a3 i{position:absolute;inset:0;border:1.5px solid var(--accent);border-radius:50%;transform-style:preserve-3d}
+.a3 i:nth-child(1){transform:rotateZ(0deg) rotateX(74deg)}.a3 i:nth-child(2){transform:rotateZ(60deg) rotateX(74deg)}.a3 i:nth-child(3){transform:rotateZ(120deg) rotateX(74deg)}
+.a3 s{position:absolute;inset:0;animation:orb 2.6s linear infinite}.a3 i:nth-child(2) s{animation-duration:3.4s;animation-direction:reverse}.a3 i:nth-child(3) s{animation-duration:4.1s}
+.a3 s::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 14px #fff;top:-5px;left:calc(50% - 5px)}
+@keyframes orb{to{transform:rotate(360deg)}}
+.a3 b{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--accent) 45%,#4a6b00);box-shadow:0 0 40px var(--accent)}
+@keyframes sp3{to{transform:rotateY(360deg) rotateX(360deg)}}
+.atomt .lb{position:absolute;top:26px;left:26px;right:26px}
+.momo{grid-column:span 4;grid-row:span 1;display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,#ffcb05,#f7a600);color:#1a1300}
+.momo .lb{color:rgba(26,19,0,.6)}
+.momo .amt{font-size:clamp(30px,3vw,46px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.momo .ok{width:64px;height:64px;border-radius:50%;background:#1a1300;color:#ffcb05;display:grid;place-items:center;flex:none}
+.momo .ok svg{width:30px;height:30px}
+.momo .ok path{stroke-dasharray:30;stroke-dashoffset:30}
+.stack{grid-column:span 5;grid-row:span 1;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:150px}
+.mq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq div{display:flex;gap:10px;width:max-content;animation:mq 26s linear infinite}
+.mq span{padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.12);white-space:nowrap;font-size:15px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.svc{grid-column:span 3;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+.svc b{font-size:24px;font-weight:600;letter-spacing:-.03em;display:block;margin-bottom:8px}
+.svc p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.svc svg{width:30px;height:30px;stroke:var(--accent)}
+.sh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding:12vh 6px 2vh}
+.sh h2{margin:0;font-weight:600;font-size:clamp(44px,6vw,104px);letter-spacing:-.055em;line-height:.92}
+.sh p{margin:0;color:var(--muted);max-width:330px}
+.pj{cursor:pointer;padding:0;display:flex;flex-direction:column;border:0;color:inherit;font:inherit;text-align:left}
+.pj .im{flex:1;min-height:340px;margin:10px 10px 0;border-radius:18px;background:var(--pc);display:flex;align-items:center;justify-content:center;overflow:hidden;--mh:330px;transition:transform 1s var(--ease)}
+.pj:hover .im{transform:scale(.985)}
+.pj .m{display:flex;justify-content:space-between;align-items:center;padding:18px 22px 20px}
+.pj h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.pj span{color:var(--muted);font-size:14px}
+.pj .ar{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;transition:background .4s,color .4s,transform .6s var(--ease)}
+.pj:hover .ar{background:var(--accent);color:var(--accent-ink);transform:rotate(-45deg)}
+.w7{grid-column:span 7}.w5{grid-column:span 5}.w4{grid-column:span 4}.w8{grid-column:span 8}
+.cta{grid-column:1/-1;margin-top:12vh;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(70% 90% at 50% 120%,#3b5a00,var(--tile) 70%)}
+.cta h2{margin:0;font-weight:600;font-size:clamp(56px,10vw,190px);letter-spacing:-.065em;line-height:.88}
+.cta small{display:block;margin-top:18px;color:var(--muted)}
+.flip{position:fixed;z-index:1200;border-radius:26px;pointer-events:none}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:30px max(20px,2.6vw);color:var(--muted);font-size:14px}
+@media(max-width:1100px){.hero{grid-column:1/-1}.clock,.momo{grid-column:span 6}.chat{grid-column:span 6}.chart{grid-column:span 6}.atomt{grid-column:span 6}.stack{grid-column:span 6}.svc{grid-column:span 6}.w7,.w5,.w4,.w8{grid-column:span 6}}
+@media(max-width:700px){.grid>*{grid-column:1/-1!important;grid-row:auto!important}nav a:not(.brand):not(.go){display:none}.hero{min-height:520px}.pj .im{min-height:260px;--mh:240px}}
+@media (prefers-reduced-motion:reduce){.mq div,.a3 s{animation:none}}
+</style>
+</head>
+<body>
+<nav><a class="brand" href="#top"><i></i>AtomStudio</a><a href="#services">Services</a><a href="#work">Work</a><a class="go" href="#contact">Contact</a></nav>
+<main class="grid" id="top">
+  <section class="t hero">
+    <div class="lb"><span class="dot">Taking on projects</span><span>Kampala, UG</span></div>
+    <div>
+      <h1 data-intro>One studio.<br>Every piece of<br><span class="g">your product.</span></h1>
+      <p data-intro-fade>AtomStudio Ltd designs, builds and runs web platforms, mobile apps and payment systems for ambitious Ugandan businesses.</p>
+      <div class="btns" data-intro-fade><a class="b1" id="wa1" data-magnetic href="https://wa.me/256700000000" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="b2" href="#work">See the work</a></div>
+    </div>
+  </section>
+  <section class="t clock" data-tile>
+    <div><div class="lb" style="margin-bottom:16px">Kampala time · EAT</div><div class="tm mono" id="tm">--:--</div><div class="st" id="st"></div></div>
+    <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="47" fill="none" stroke="rgba(255,255,255,.12)"/><g id="ticks"></g><line id="hh" y2="-24" stroke="#f2f2ee" stroke-width="3" stroke-linecap="round"/><line id="mh" y2="-36" stroke="#f2f2ee" stroke-width="2" stroke-linecap="round"/><line id="sh" y1="8" y2="-40" stroke="#c8ff3e" stroke-width="1"/><circle r="2.5" fill="#c8ff3e"/></svg>
+  </section>
+  <section class="t chat" data-tile id="chat" role="link" tabindex="0" aria-label="Open WhatsApp chat">
+    <div class="lb"><span>WhatsApp</span><span class="dot">online</span></div>
+    <div class="msgs" id="msgs"></div>
+  </section>
+  <section class="t chart" data-tile>
+    <div class="lb"><span>Live demo</span></div>
+    <div class="n mono" id="cn">0</div><div style="color:var(--muted);font-size:13px">requests / min (simulated)</div>
+    <canvas id="cv"></canvas>
+  </section>
+  <section class="t momo" data-tile>
+    <div><div class="lb" style="margin-bottom:12px">Mobile money · demo</div><div class="amt mono" id="amt">UGX 0</div><div style="margin-top:6px;font-weight:500">Payment received</div></div>
+    <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path id="ck" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  </section>
+  <section class="t atomt" data-tile><div class="lb"><span>The atom</span><span>drag the page</span></div><div class="a3" id="a3"><i><s></s></i><i><s></s></i><i><s></s></i><b></b></div></section>
+  <section class="t stack" data-tile>
+    <div class="lb"><span>Our stack</span><span>always the right tool</span></div>
+    <div class="mq"><div id="mq"></div></div>
+  </section>
+
+  <div class="sh" id="services"><h2 data-split>What we do</h2><p data-reveal>Four disciplines under one roof, so nothing is lost between teams.</p></div>
+  <section class="t svc" data-tile data-reveal><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="M8 21h8"/></svg><div><b>Web platforms</b><p>Portals, dashboards and SaaS that stay fast under load.</p></div></section>
+  <section class="t svc" data-tile data-reveal><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="6.5" y="2" width="11" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg><div><b>Mobile apps</b><p>Android and iOS, built for budget phones and 3G.</p></div></section>
+  <section class="t svc" data-tile data-reveal><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg><div><b>Payments</b><p>MoMo, Airtel Money, cards and USSD, reconciled.</p></div></section>
+  <section class="t svc" data-tile data-reveal><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg><div><b>Product design</b><p>Research, prototypes and interfaces people love.</p></div></section>
+
+  <div class="sh" id="work"><h2 data-split>Selected work</h2><p data-reveal>Tap a tile and it expands into the case study. Sample projects for now.</p></div>
+  <div id="pjs" style="display:contents"></div>
+
+  <section class="t cta" id="contact" data-tile>
+    <div class="lb" style="position:absolute;top:26px;left:26px;right:26px"><span class="dot">Replies on WhatsApp</span><span>Kampala, UG</span></div>
+    <h2 data-split>Let’s build it.</h2>
+    <div class="btns" style="justify-content:center"><a class="b1" id="wa2" data-magnetic href="https://wa.me/256700000000" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+    <small>+256 700 000 000 (placeholder)</small>
+  </section>
+</main>
+<footer><span>© 2026 AtomStudio Ltd</span><span>Kampala, Uganda</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="core.js"></script>
+<script>
+{
+  const A = window.Atom, G = window.gsap;
+  ['wa1', 'wa2'].forEach(i => document.getElementById(i).insertAdjacentHTML('afterbegin', A.waIcon));
+
+  // projects bento
+  const sizes = ['w7', 'w5', 'w4', 'w8', 'w5', 'w7'];
+  document.getElementById('pjs').innerHTML = A.P.map((p, i) => `<button class="t pj ${sizes[i]}" data-tile data-reveal data-id="${p.id}" data-cursor="Expand"><div class="im" style="--pc:${p.color}">${A.mock(p)}</div><div class="m"><div><h3>${p.name}</h3><span>${p.type} · ${p.year} · ${p.line}</span></div><span class="ar" aria-hidden="true">↗</span></div></button>`).join('');
+  // FLIP-style expansion into the case study
+  document.getElementById('pjs').addEventListener('click', e => {
+    const b = e.target.closest('.pj'); if (!b) return;
+    if (A.reduce) return A.open(b.dataset.id);
+    const im = b.querySelector('.im'), r = im.getBoundingClientRect();
+    const f = document.createElement('div'); f.className = 'flip';
+    Object.assign(f.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', background: getComputedStyle(im).backgroundColor });
+    document.body.appendChild(f);
+    G.timeline()
+      .to(f, { left: 0, top: 0, width: innerWidth, height: innerHeight, borderRadius: 0, duration: .9, ease: 'expo.inOut' })
+      .add(() => A.open(b.dataset.id))
+      .to(f, { opacity: 0, duration: .5, delay: .25, onComplete: () => f.remove() });
+  });
+
+  // spotlight + tilt
+  const tiles = () => document.querySelectorAll('.t');
+  addEventListener('pointermove', e => {
+    tiles().forEach(t => { const r = t.getBoundingClientRect(); t.style.setProperty('--x', e.clientX - r.left + 'px'); t.style.setProperty('--y', e.clientY - r.top + 'px'); });
+  });
+  if (!A.reduce && matchMedia('(hover:hover)').matches) {
+    document.addEventListener('pointermove', e => {
+      const t = e.target.closest('[data-tile]'); if (!t) return;
+      const r = t.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      G.to(t, { rotateY: px * 5, rotateX: -py * 5, transformPerspective: 1200, duration: .6, ease: 'power3.out', overwrite: 'auto' });
+    });
+    document.addEventListener('pointerout', e => { const t = e.target.closest('[data-tile]'); if (t && !t.contains(e.relatedTarget)) G.to(t, { rotateY: 0, rotateX: 0, duration: 1, ease: 'elastic.out(1,.5)' }); });
+  }
+
+  // Kampala clock (UTC+3)
+  const ticks = document.getElementById('ticks');
+  for (let i = 0; i < 12; i++) ticks.insertAdjacentHTML('beforeend', `<line y1="-41" y2="${i % 3 ? -38 : -35}" stroke="rgba(255,255,255,.4)" stroke-width="${i % 3 ? 1 : 2}" transform="rotate(${i * 30})"/>`);
+  const tm = document.getElementById('tm'), st = document.getElementById('st');
+  const hh = document.getElementById('hh'), mh = document.getElementById('mh'), shh = document.getElementById('sh');
+  const tick = () => {
+    const d = new Date(Date.now() + 3 * 3600e3), h = d.getUTCHours(), m = d.getUTCMinutes(), s = d.getUTCSeconds() + d.getUTCMilliseconds() / 1000;
+    tm.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    st.textContent = h >= 8 && h < 19 ? 'Studio hours. We’re at our desks.' : 'After hours. Leave a WhatsApp message.';
+    hh.setAttribute('transform', `rotate(${(h % 12 + m / 60) * 30})`);
+    mh.setAttribute('transform', `rotate(${(m + s / 60) * 6})`);
+    shh.setAttribute('transform', `rotate(${(A.reduce ? Math.floor(s) : s) * 6})`);
+  };
+  tick(); G.ticker.add(tick);
+
+  // WhatsApp conversation loop
+  const msgs = document.getElementById('msgs');
+  const convo = [['me', 'Hi AtomStudio 👋 we need an app for our SACCO'], ['us', 'Hello! We’d love to hear about it.'], ['me', 'Members should pay with MoMo'], ['us', 'Easy. Free for a call tomorrow?']];
+  const chatOpen = () => window.open(A.WA, '_blank', 'noopener');
+  const chat = document.getElementById('chat');
+  chat.addEventListener('click', chatOpen); chat.addEventListener('keydown', e => { if (e.key === 'Enter') chatOpen(); });
+  const runChat = async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    for (;;) {
+      msgs.innerHTML = '';
+      for (const [who, txt] of convo) {
+        if (who === 'us') {
+          const t = document.createElement('div'); t.className = 'bb us typ'; t.innerHTML = '<i></i><i></i><i></i>'; msgs.appendChild(t);
+          G.to(t, { opacity: 1, y: 0, scale: 1, duration: .4, ease: 'back.out(2)' }); await wait(1300); t.remove();
+        }
+        const b = document.createElement('div'); b.className = 'bb ' + who; b.textContent = txt; msgs.appendChild(b);
+        G.to(b, { opacity: 1, y: 0, scale: 1, duration: .5, ease: 'back.out(2)' });
+        await wait(1500);
+      }
+      await wait(3500);
+      await G.to(msgs.children, { opacity: 0, y: -10, duration: .4, stagger: .05 });
+    }
+  };
+
+  // live chart
+  const cv = document.getElementById('cv'), cx = cv.getContext('2d'), cn = document.getElementById('cn');
+  let data = Array.from({ length: 40 }, (_, i) => 50 + Math.sin(i / 3) * 12), off = 0;
+  const drawChart = () => {
+    const dpr = Math.min(devicePixelRatio, 2), W = cv.clientWidth, H = cv.clientHeight;
+    if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
+    const n = data.length, dx = W / (n - 2), y = v => H - (v / 100) * H;
+    cx.beginPath();
+    data.forEach((v, i) => { const px = i * dx - off * dx; i ? cx.lineTo(px, y(v)) : cx.moveTo(px, y(v)); });
+    cx.strokeStyle = '#c8ff3e'; cx.lineWidth = 2; cx.stroke();
+    cx.lineTo(W, H); cx.lineTo(0, H); cx.closePath();
+    const g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(200,255,62,.28)'); g.addColorStop(1, 'rgba(200,255,62,0)'); cx.fillStyle = g; cx.fill();
+  };
+  G.ticker.add(() => {
+    if (!A.reduce) { off += .02; if (off >= 1) { off -= 1; data.shift(); data.push(Math.max(15, Math.min(92, data[data.length - 1] + (Math.random() - .48) * 16))); cn.textContent = Math.round(data[data.length - 1] * 23).toLocaleString(); } }
+    drawChart();
+  });
+
+  // momo counter
+  const amt = document.getElementById('amt'), ck = document.getElementById('ck');
+  const momo = () => {
+    const o = { v: 0 }, target = [50000, 125000, 7000, 320000][(Math.random() * 4) | 0];
+    G.timeline({ onComplete: () => setTimeout(momo, 2600) })
+      .set(ck, { strokeDashoffset: 30 })
+      .to(o, { v: target, duration: 1.6, ease: 'expo.out', onUpdate: () => amt.textContent = 'UGX ' + Math.round(o.v).toLocaleString() })
+      .to(ck, { strokeDashoffset: 0, duration: .5, ease: 'power2.out' }, '-=.4');
+  };
+
+  // stack marquee
+  const stack = ['Flutter', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'Kotlin', 'Swift', 'Laravel', 'Firebase', 'AWS', 'Figma', 'MTN MoMo API', 'Airtel Money', 'USSD'];
+  const mqh = stack.map(s => `<span>${s}</span>`).join(''); document.getElementById('mq').innerHTML = mqh + mqh;
+
+  A.init({
+    loaderWord: 'Assembling the grid',
+    intro: tl => { tl.from('.grid > .t:not(.hero)', { opacity: 0, y: 40, scale: .96, duration: 1.2, ease: 'expo.out', stagger: .07 }, .2); },
+    ready: () => {
+      runChat(); momo();
+      const a3 = document.getElementById('a3'); let ang = 0, sp = 0;
+      if (A.lenis) A.lenis.on('scroll', e => { sp = Math.min(20, Math.abs(e.velocity) * 1.5); });
+      G.ticker.add(() => { if (A.reduce) return; ang += .25 + sp; sp *= .94; a3.style.transform = `rotateY(${ang}deg) rotateX(${Math.sin(ang / 60) * 25}deg)`; });
+    }
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AtomStudio — Kinetic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="core.css">
+<style>
+:root{--bg:#1d3bff;--ink:#f4f1ea;--muted:rgba(244,241,234,.66);--line:rgba(244,241,234,.22);--accent:#f4f1ea;--accent-ink:#1d3bff;--fd:'Anton',Impact,sans-serif;--fb:'Inter',system-ui,sans-serif;--pl-bg:#f4f1ea;--pl-ink:#1d3bff;--ov-bg:#f4f1ea;--ov-ink:#0d1a80}
+body{font-family:var(--fb);overflow-x:hidden}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px max(20px,3vw);color:var(--ink);transition:background .5s}nav.scrolled{background:rgba(29,59,255,.85);backdrop-filter:blur(12px)}
+nav a{text-decoration:none;font-weight:500;font-size:15px}
+nav .brand{font-family:var(--fd);font-size:26px;letter-spacing:.01em;text-transform:uppercase}
+nav .r{display:flex;gap:28px}
+.hero{height:100vh;min-height:640px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;padding-top:max(90px,11vh)}
+.ln{white-space:nowrap;font-family:var(--fd);text-transform:uppercase;font-size:clamp(76px,min(15vw,24vh),300px);line-height:.88;letter-spacing:-.01em;will-change:transform;overflow:hidden}
+.ln .o{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.ln span{display:inline-block;padding-right:.25em}
+.hero .meta{position:absolute;left:max(20px,3vw);right:max(20px,3vw);bottom:28px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.hero .meta p{margin:0;max-width:430px;font-size:18px;line-height:1.5}
+.badge{position:absolute;right:max(20px,4vw);bottom:110px;width:170px;height:170px;z-index:3;display:grid;place-items:center;text-decoration:none;color:var(--bg)}
+.badge svg{position:absolute;inset:0;width:100%;height:100%}
+.badge text{fill:var(--ink);font:600 12px var(--fb);letter-spacing:2.2px;text-transform:uppercase}
+.badge b{width:76px;height:76px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:transform .7s var(--ease)}
+.badge:hover b{transform:scale(1.15)}
+.badge b svg{position:static;width:30px;height:30px}
+.sk{will-change:transform}
+.grow{height:260vh;position:relative}
+.grow .pin{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+.grow h2{margin:0;font-family:var(--fd);text-transform:uppercase;font-size:24vw;line-height:.8;white-space:nowrap;will-change:transform}
+.grow p{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(680px,86vw);text-align:center;font-size:clamp(20px,2.2vw,30px);line-height:1.35;font-weight:500;margin:0;opacity:0}
+.sec{padding:16vh 0}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:6vh}
+.hd h2{margin:0;font-family:var(--fd);text-transform:uppercase;font-size:clamp(60px,10vw,180px);line-height:.85}
+.hd p{margin:0;max-width:330px;color:var(--muted)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+.svc div{background:var(--bg);padding:40px 30px 46px;transition:background .5s,color .5s}
+.svc div:hover{background:var(--ink);color:var(--bg)}
+.svc n{font-family:var(--fd);font-size:20px}
+.svc b{display:block;font-family:var(--fd);text-transform:uppercase;font-weight:400;font-size:46px;line-height:.9;margin:80px 0 14px}
+.svc p{margin:0;opacity:.75}
+.list{border-top:2px solid var(--ink);position:relative}
+.it{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:20px;padding:22px 0;border-bottom:2px solid var(--ink);cursor:pointer;position:relative;overflow:hidden}
+.it::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .6s var(--ease)}
+.it:hover::before,.it:focus-visible::before{transform:none}
+.it>*{position:relative;transition:color .5s}
+.it:hover>*,.it:focus-visible>*{color:var(--bg)}
+.it n{font-family:var(--fd);font-size:22px}
+.it b{font-family:var(--fd);text-transform:uppercase;font-weight:400;font-size:clamp(46px,7.4vw,132px);line-height:.92}
+.it span{font-weight:500}
+.trail{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+.trail .tc{position:absolute;left:0;top:0;width:250px;height:300px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;--mh:280px;box-shadow:0 30px 60px rgba(0,0,10,.35)}
+.circ{display:grid;place-items:center;padding:10vh 0}
+.circ .rot{width:min(70vw,560px);aspect-ratio:1;position:relative}
+.circ svg{width:100%;height:100%}
+.circ text{fill:var(--ink);font-family:Anton,Impact,sans-serif;font-size:27px;letter-spacing:2px;text-transform:uppercase}
+.circ .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.circ .c b{font-family:var(--fd);text-transform:uppercase;font-weight:400;font-size:clamp(34px,5vw,72px);line-height:.95}
+.mq{overflow:hidden;border-block:2px solid var(--ink);padding:14px 0;background:var(--ink);color:var(--bg)}
+.mq .t{display:flex;width:max-content;font-family:var(--fd);text-transform:uppercase;font-size:clamp(40px,6vw,96px);white-space:nowrap;will-change:transform}
+.mq .t span{padding-right:.5em}
+.cta{padding:18vh 0 12vh;text-align:center}
+.cta h2{margin:0;font-family:var(--fd);text-transform:uppercase;font-size:clamp(80px,17vw,320px);line-height:.82}
+.wa{display:inline-flex;align-items:center;gap:12px;margin-top:6vh;background:var(--ink);color:var(--bg);text-decoration:none;padding:24px 38px;border-radius:999px;font-weight:600;font-size:19px}
+.wa svg{width:24px;height:24px}
+.cta small{display:block;margin-top:18px;color:var(--muted)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:26px max(20px,3vw);border-top:2px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:800px){nav .r a:not(:last-child){display:none}.badge{width:120px;height:120px;bottom:150px}.badge b{width:54px;height:54px}.it{grid-template-columns:40px 1fr}.it span{grid-column:2}.trail{display:none}}
+</style>
+</head>
+<body>
+<nav><a class="brand" href="#top">AtomStudio</a><div class="r"><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero" id="top">
+  <div class="ln sk" data-dir="1"><div class="iy"><div class="tr"></div></div></div>
+  <div class="ln sk" data-dir="-1"><div class="iy"><div class="tr"></div></div></div>
+  <div class="ln sk" data-dir="1"><div class="iy"><div class="tr"></div></div></div>
+  <a class="badge" id="badge" href="https://wa.me/256700000000" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="bp" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#bp">Chat on WhatsApp · Chat on WhatsApp · </textPath></text></svg>
+    <b id="bwa"></b>
+  </a>
+  <div class="meta"><p data-intro-fade>AtomStudio Ltd is a software development company in Kampala, Uganda. We build web platforms, mobile apps and payment systems that move.</p><span data-intro-fade style="font-weight:500">Scroll faster. It reacts ↓</span></div>
+</header>
+
+<section class="grow" id="grow"><div class="pin"><h2 id="gh">Kampala</h2><p id="gp">From the city on seven hills, we ship software that works for Uganda first: on any phone, any network, paid with any wallet.</p></div></section>
+
+<section class="sec wrap" id="services">
+  <div class="hd"><h2 data-split>What we do</h2><p data-reveal>Four disciplines, one team. Strategy, design, engineering and payments under one roof.</p></div>
+  <div class="svc" data-stagger>
+    <div><n>01</n><b>Web<br>platforms</b><p>Portals, dashboards and SaaS that stay fast under load.</p></div>
+    <div><n>02</n><b>Mobile<br>apps</b><p>Android and iOS, built for budget phones and 3G.</p></div>
+    <div><n>03</n><b>Pay&shy;ments</b><p>MTN MoMo, Airtel Money, cards and USSD, reconciled.</p></div>
+    <div><n>04</n><b>Product<br>design</b><p>Research, prototypes and interfaces people get.</p></div>
+  </div>
+</section>
+
+<div class="mq sk"><div class="t" id="mq"></div></div>
+
+<section class="sec wrap" id="work">
+  <div class="hd"><h2 data-split>Work</h2><p data-reveal>Move across the list and the projects follow you. Tap to open. (Sample projects.)</p></div>
+  <div class="list" id="list"></div>
+</section>
+<div class="trail" id="trail" aria-hidden="true"></div>
+
+<section class="circ">
+  <div class="rot"><svg viewBox="0 0 400 400" id="ring" aria-hidden="true"><defs><path id="rp" d="M200,200 m-170,0 a170,170 0 1,1 340,0 a170,170 0 1,1 -340,0"/></defs><text><textPath href="#rp">Design · Build · Launch · Support · Design · Build · Launch · Support · </textPath></text></svg>
+  <div class="c"><b>Idea to<br>launch</b></div></div>
+</section>
+
+<section class="cta" id="contact">
+  <h2 data-split>Make it<br>move.</h2>
+  <a class="wa" id="wa" data-magnetic href="https://wa.me/256700000000" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  <small>+256 700 000 000 (placeholder) · Kampala, Uganda</small>
+</section>
+<footer><span>© 2026 AtomStudio Ltd</span><span>Kampala, Uganda</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="core.js"></script>
+<script>
+{
+  const A = window.Atom, G = window.gsap;
+  document.getElementById('wa').insertAdjacentHTML('afterbegin', A.waIcon);
+  document.getElementById('bwa').innerHTML = A.waIcon;
+
+  // hero lines + marquee: scroll-velocity driven
+  const lines = [['We build', 'Software', 'We build'], ['Web', 'Mobile', 'Payments'], ['That moves', 'Kampala', 'That moves']];
+  const rows = [...document.querySelectorAll('.hero .ln')];
+  rows.forEach((r, i) => {
+    const seq = lines[i].map((w, k) => `<span class="${k % 2 ? 'o' : ''}">${w}</span>`).join('');
+    r.querySelector('.tr').innerHTML = seq + seq + seq + seq;
+    r.querySelector('.tr').style.display = 'inline-block';
+  });
+  const mqw = ['Web', '✺', 'Mobile', '✺', 'Payments', '✺', 'Design', '✺'];
+  const mq = document.getElementById('mq'); mq.innerHTML = (mqw.map(w => `<span>${w}</span>`).join('')).repeat(4);
+  const tracks = rows.map((r, i) => ({ el: r.querySelector('.tr'), dir: +r.dataset.dir, x: -Math.random() * 400 })).concat([{ el: mq, dir: -1, x: 0 }]);
+  let vel = 0, skew = 0;
+  if (A.lenis) A.lenis.on('scroll', e => { vel = e.velocity; });
+  const sks = [...document.querySelectorAll('.sk')];
+  G.ticker.add(() => {
+    if (A.reduce) return;
+    const dirMul = vel < 0 ? -1 : 1;
+    tracks.forEach(t => {
+      const quarter = t.el.scrollWidth / 4;
+      t.x += t.dir * dirMul * (1 + Math.abs(vel) * .9);
+      if (t.x < -quarter) t.x += quarter; if (t.x > 0) t.x -= quarter;
+      t.el.style.transform = `translate3d(${t.x}px,0,0)`;
+    });
+    skew += (Math.max(-14, Math.min(14, vel * .7)) - skew) * .12;
+    sks.forEach(s => s.style.transform = `skewY(${skew * .4}deg) skewX(${-skew}deg)`);
+    vel *= .9;
+  });
+
+  // project list with image trail
+  const list = document.getElementById('list');
+  list.innerHTML = A.P.map((p, i) => `<button class="it" data-id="${p.id}" data-i="${i}" data-cursor="Open" data-reveal><n>0${i + 1}</n><b>${p.name}</b><span>${p.type} · ${p.year}</span></button>`).join('');
+  list.addEventListener('click', e => { const b = e.target.closest('.it'); if (b) A.open(b.dataset.id); });
+  const trail = document.getElementById('trail');
+  let lx = 0, ly = 0, cur = -1;
+  if (!A.reduce && matchMedia('(hover:hover)').matches) {
+    list.addEventListener('pointermove', e => {
+      const b = e.target.closest('.it'); if (!b) return;
+      const i = +b.dataset.i, d = Math.hypot(e.clientX - lx, e.clientY - ly);
+      if (d < 110 && i === cur) return;
+      lx = e.clientX; ly = e.clientY; cur = i;
+      const p = A.P[i], c = document.createElement('div'); c.className = 'tc'; c.style.background = p.color; c.innerHTML = A.mock(p);
+      trail.appendChild(c);
+      G.set(c, { x: e.clientX - 125, y: e.clientY - 150, rotate: (Math.random() - .5) * 24, scale: .4, opacity: 0 });
+      G.timeline({ onComplete: () => c.remove() })
+        .to(c, { scale: 1, opacity: 1, rotate: (Math.random() - .5) * 10, duration: .5, ease: 'back.out(1.6)' })
+        .to(c, { y: '+=120', scale: .7, opacity: 0, duration: .7, ease: 'power2.in' }, '+=.35');
+      while (trail.children.length > 7) trail.firstChild.remove();
+    });
+  }
+
+  A.init({
+    loaderWord: 'Get moving',
+    intro: tl => { tl.from('.hero .iy', { yPercent: 110, duration: 1.4, ease: 'expo.out', stagger: .1 }, 0).from('#badge', { scale: 0, rotate: -180, duration: 1.4, ease: 'expo.out' }, .4); },
+    ready: () => {
+      // giant word scales down to reveal the statement
+      G.timeline({ scrollTrigger: { trigger: '#grow', start: 'top top', end: 'bottom bottom', scrub: .6 } })
+        .fromTo('#gh', { scale: 1.6 }, { scale: .16, ease: 'power2.inOut' })
+        .to('#gh', { opacity: 0, duration: .25 }, '-=.3')
+        .to('#gp', { opacity: 1, duration: .3 }, '-=.2');
+      G.to('#ring', { scrollTrigger: { trigger: '.circ', start: 'top bottom', end: 'bottom top', scrub: true }, rotate: 360, ease: 'none' });
+      if (!A.reduce) G.to('#badge svg', { rotate: 360, duration: 14, repeat: -1, ease: 'none' });
+    }
+  });
+}
+</script>
+</body>
+</html>

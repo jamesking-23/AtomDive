@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AtomStudio — Singularity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="core.css">
+<style>
+:root{--bg:#050505;--ink:#f4f4f2;--muted:#8a8a88;--line:rgba(255,255,255,.12);--accent:#f4f4f2;--accent-ink:#050505;--fd:Geist,system-ui,sans-serif;--fb:Geist,system-ui,sans-serif;--pl-bg:#f4f4f2;--pl-ink:#050505}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px max(24px,4vw);mix-blend-mode:difference;color:#fff}
+nav .l{display:flex;gap:34px;font-size:15px}nav a{text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-weight:500}
+.hero{height:230vh;position:relative}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.h1{position:absolute;left:max(24px,4vw);right:max(24px,4vw);bottom:9vh;margin:0;font-weight:500;font-size:clamp(52px,9.6vw,168px);line-height:.9;letter-spacing:-.065em}
+.h-sub{position:absolute;right:max(24px,4vw);top:46%;max-width:300px;color:var(--muted);font-size:15px;line-height:1.5}
+.h-two{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;opacity:0}
+.h-two p{margin:0;max-width:900px;font-size:clamp(30px,4.4vw,68px);line-height:1.02;letter-spacing:-.045em;font-weight:500}
+.scrollcue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.scrollcue i{width:1px;height:34px;background:linear-gradient(var(--ink),transparent);animation:cue 2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+section{position:relative}
+.state{padding:22vh 0 18vh}
+.state p{margin:0;font-size:clamp(34px,5.2vw,86px);line-height:1;letter-spacing:-.05em;font-weight:500;max-width:1200px}
+.state .si{opacity:.14}
+.svc{border-top:1px solid var(--line)}
+.svc-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);position:relative;overflow:hidden;cursor:default}
+.svc-r h3{margin:0;font-weight:500;font-size:clamp(36px,5.6vw,96px);letter-spacing:-.055em;line-height:1;transition:transform .8s var(--ease)}
+.svc-r p{margin:0;color:var(--muted);max-width:420px;justify-self:end;transition:color .5s}
+.svc-r:before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .7s var(--ease);z-index:-1}
+.svc-r:hover:before{transform:scaleY(1)}.svc-r:hover{color:var(--bg)}.svc-r:hover p{color:#444}.svc-r:hover h3{transform:translateX(24px)}
+.lbl{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
+.lbl h2{margin:0;font-weight:500;font-size:clamp(44px,6vw,104px);letter-spacing:-.06em;line-height:.92}
+.lbl p{margin:0;color:var(--muted);max-width:340px}
+.work{padding:20vh 0 0}
+.hz{height:100vh;display:flex;align-items:center;overflow:hidden}
+.track{display:flex;gap:2.4vw;padding-inline:max(24px,4vw);will-change:transform}
+.card{flex:none;width:min(72vw,1040px);text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit}
+.card .pan{--mh:calc(min(62vh,640px)*.86);height:min(62vh,640px);border-radius:24px;background:var(--pc);display:flex;align-items:center;justify-content:center;gap:4%;overflow:hidden;position:relative}
+.card .pan .mk{transition:transform 1.2s var(--ease)}
+.card:hover .pan .mk{transform:translateY(-3%) scale(1.03)}
+.card .meta{display:flex;justify-content:space-between;gap:16px;margin-top:20px;font-size:15px;color:var(--muted)}
+.card h3{margin:6px 0 0;font-weight:500;font-size:clamp(30px,3.6vw,56px);letter-spacing:-.05em}
+.prog{position:absolute;left:max(24px,4vw);right:max(24px,4vw);bottom:6vh;height:1px;background:var(--line)}
+.prog i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+.note{font-size:13px;color:var(--muted);margin:14px 0 0}
+.proc{padding:22vh 0 16vh}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;border-top:1px solid var(--line)}
+.steps div{padding:28px 28px 40px 0;border-right:1px solid var(--line)}
+.steps div:last-child{border-right:0}
+.steps b{display:block;font-weight:500;font-size:28px;letter-spacing:-.04em;margin-bottom:12px}
+.steps p{margin:0;color:var(--muted)}
+.cta{padding:16vh 0 10vh;text-align:center;overflow:hidden}
+.cta h2{margin:0;font-weight:500;font-size:clamp(72px,17vw,300px);letter-spacing:-.075em;line-height:.82}
+.wa{display:inline-grid;place-items:center;width:clamp(150px,16vw,220px);aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;margin-top:6vh;gap:6px;text-align:center}
+.wa svg{width:30px;height:30px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:28px max(24px,4vw);border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:800px){.svc-r{grid-template-columns:1fr}.svc-r p{justify-self:start}.h-sub{display:none}.hz{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:24px}.card{width:84vw;scroll-snap-align:center}.prog{display:none}nav .l a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><ellipse cx="12" cy="12" rx="10.5" ry="4"/><ellipse cx="12" cy="12" rx="10.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10.5" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>AtomStudio</a>
+  <div class="l"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">Studio</a><a class="btn" data-magnetic href="#contact">Start a project</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="stick">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <p class="h-sub" data-intro-fade>Software development studio in Kampala, Uganda. Web platforms, mobile apps and payment systems.</p>
+    <h1 class="h1" data-intro>Engineered to<br>the last atom.</h1>
+    <div class="h-two"><p>Every product we ship is designed, built and tested by the same small team, from first sketch to launch day.</p></div>
+    <div class="scrollcue" data-intro-fade><i></i>Scroll</div>
+  </div>
+</header>
+
+<section class="state wrap" id="about">
+  <p id="sw">AtomStudio is a software company limited in Kampala. We partner with founders, banks, clinics and schools to turn ambitious ideas into fast, dependable products that people in Uganda and beyond actually love to use.</p>
+</section>
+
+<section class="wrap" id="services">
+  <div class="lbl"><h2 data-split>What we do</h2><p data-reveal>Four disciplines under one roof, so nothing gets lost between agencies.</p></div>
+  <div class="svc">
+    <div class="svc-r"><h3>Web platforms</h3><p>Dashboards, portals and SaaS products that stay fast as you grow.</p></div>
+    <div class="svc-r"><h3>Mobile apps</h3><p>Android and iOS apps that run beautifully on budget phones and weak networks.</p></div>
+    <div class="svc-r"><h3>Payments</h3><p>MTN MoMo, Airtel Money, cards and USSD, integrated and reconciled properly.</p></div>
+    <div class="svc-r"><h3>Product design</h3><p>Research, UX and interface design before a single line of code.</p></div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap lbl"><h2 data-split>Selected work</h2><p data-reveal>Tap a project to open the case study.<br><span class="note">Sample projects — swap in your real work.</span></p></div>
+  <div class="hz" id="hz">
+    <div class="track" id="track"></div>
+    <div class="prog"><i id="prog"></i></div>
+  </div>
+</section>
+
+<section class="proc wrap">
+  <div class="lbl"><h2 data-split>How we work</h2></div>
+  <div class="steps" data-stagger>
+    <div><b>Discover</b><p>Workshops with your team and your users to find what matters.</p></div>
+    <div style="padding-left:28px"><b>Design</b><p>Clickable prototypes you can test before anything is built.</p></div>
+    <div style="padding-left:28px"><b>Build</b><p>Weekly releases you can see, with code you own outright.</p></div>
+    <div style="padding-left:28px"><b>Launch</b><p>We ship, monitor and keep improving after go-live.</p></div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <h2 data-split>Let’s talk.</h2>
+  <a class="wa" data-magnetic=".4" href="https://wa.me/256700000000" target="_blank" rel="noopener" id="wa"></a>
+  <p class="note" style="margin-top:28px">WhatsApp +256 700 000 000 (placeholder) · Kampala, Uganda</p>
+</section>
+<footer><span>© 2026 AtomStudio Ltd</span><span>Kampala, Uganda</span><a href="#top">Back to top ↑</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="core.js"></script>
+<script>
+{
+  const A = window.Atom;
+  document.getElementById('wa').innerHTML = A.waIcon + '<span>Chat on<br>WhatsApp</span>';
+  document.getElementById('track').innerHTML = A.P.map(p => `
+    <button class="card" data-project="${p.id}" data-cursor="View">
+      <div class="pan" style="--pc:${p.color}">${A.mock(p)}</div>
+      <div class="meta"><span>${p.type}</span><span>${p.year}</span></div>
+      <h3>${p.name}</h3>
+    </button>`).join('');
+
+  // particle atom
+  const state = { mix: 0, mx: 0, my: 0 };
+  const cv = document.getElementById('gl');
+  let three = null;
+  if (window.THREE) {
+    try {
+      const R = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: true });
+      R.setPixelRatio(Math.min(devicePixelRatio, 2));
+      const scene = new THREE.Scene();
+      const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+      cam.position.set(0, 0, 9);
+      const N = [3600, 3600, 3600, 2600, 240];
+      const tot = N.reduce((a, b) => a + b, 0);
+      const pos = new Float32Array(tot * 3), tgt = new Float32Array(tot * 3), ang = new Float32Array(tot), ring = new Float32Array(tot), rnd = new Float32Array(tot);
+      let k = 0;
+      N.forEach((n, g) => {
+        for (let i = 0; i < n; i++, k++) {
+          const r = Math.random();
+          rnd[k] = r; ring[k] = g;
+          if (g < 3) { ang[k] = Math.random() * Math.PI * 2; pos.set([(Math.random() - .5) * .16, (Math.random() - .5) * .16, (Math.random() - .5) * .16], k * 3); }
+          else if (g === 3) { const u = Math.random() * 2 - 1, t = Math.random() * 6.283, s = Math.sqrt(1 - u * u), rr = .55 * Math.cbrt(Math.random()); pos.set([s * Math.cos(t) * rr, s * Math.sin(t) * rr, u * rr], k * 3); }
+          else { ang[k] = (i % 3) * 2.094 + (Math.random() - .5) * .08; ring[k] = 4 + (i % 3); pos.set([(Math.random() - .5) * .1, (Math.random() - .5) * .1, (Math.random() - .5) * .1], k * 3); }
+          const u = Math.random() * 2 - 1, t = Math.random() * 6.283, s = Math.sqrt(1 - u * u), rr = 3.6 + (Math.random() - .5) * .5;
+          tgt.set([s * Math.cos(t) * rr, s * Math.sin(t) * rr, u * rr], k * 3);
+        }
+      });
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('aT', new THREE.BufferAttribute(tgt, 3));
+      geo.setAttribute('aA', new THREE.BufferAttribute(ang, 1));
+      geo.setAttribute('aG', new THREE.BufferAttribute(ring, 1));
+      geo.setAttribute('aR', new THREE.BufferAttribute(rnd, 1));
+      const mat = new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        uniforms: { uT: { value: 0 }, uMix: { value: 0 }, uPx: { value: R.getPixelRatio() } },
+        vertexShader: `
+          attribute vec3 aT; attribute float aA, aG, aR;
+          uniform float uT, uMix, uPx; varying float vA;
+          mat3 rz(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}
+          mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
+          void main(){
+            vec3 p = position; float sz = .55 + aR * .7; vA = .28 + .5 * aR;
+            if (aG < 2.5 || aG > 3.5) {
+              float g = aG > 3.5 ? aG - 4. : aG;
+              float a = aA + uT * (aG > 3.5 ? 1.1 : .18 + g * .05);
+              vec3 e = vec3(cos(a) * 2.9, sin(a) * 1.02, 0.) + p;
+              p = rx(1.15) * rz(g * 2.0944) * e;
+              if (aG > 3.5) { sz = 2.6 + aR * 2.; vA = .9; }
+            }
+            p = mix(p, aT, uMix);
+            p += .05 * vec3(sin(uT * .8 + aR * 40.), cos(uT * .7 + aR * 23.), sin(uT * .6 + aR * 11.)) * (1. + uMix * 5.);
+            vec4 mv = modelViewMatrix * vec4(p, 1.);
+            gl_PointSize = uPx * sz * (9. / -mv.z);
+            gl_Position = projectionMatrix * mv;
+          }`,
+        fragmentShader: `varying float vA; void main(){ float d = length(gl_PointCoord - .5); if (d > .5) discard; gl_FragColor = vec4(vec3(.96,.96,.94), smoothstep(.5, 0., d) * vA); }`
+      });
+      const pts = new THREE.Points(geo, mat);
+      scene.add(pts);
+      const size = () => { const w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.position.z = w < 700 ? 12 : 7.4; cam.updateProjectionMatrix(); };
+      const ro = new ResizeObserver(size); ro.observe(cv);
+      addEventListener('mousemove', e => { state.mx = e.clientX / innerWidth - .5; state.my = e.clientY / innerHeight - .5; });
+      let vis = true;
+      new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(cv);
+      const clock = new THREE.Clock();
+      const tick = () => {
+        requestAnimationFrame(tick);
+        if (!vis) return;
+        const t = clock.getElapsedTime();
+        mat.uniforms.uT.value = A.reduce ? 0 : t;
+        mat.uniforms.uMix.value += (state.mix - mat.uniforms.uMix.value) * .08;
+        pts.rotation.y += ((state.mx * .6 + t * .05) - pts.rotation.y) * .04;
+        pts.rotation.x += ((state.my * .4) - pts.rotation.x) * .04;
+        R.render(scene, cam);
+      };
+      tick();
+      three = true;
+    } catch (e) { three = null; }
+  }
+
+  A.init({
+    intro: (tl, G) => { tl.from('#gl', { opacity: 0, scale: 1.3, duration: 2.4, ease: 'expo.out' }, 0); },
+    ready: () => {}
+  });
+
+  const G = window.gsap;
+  if (G && window.ScrollTrigger && !A.reduce) {
+    G.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: true } })
+      .to(state, { mix: 1, ease: 'none', duration: 1 }, 0)
+      .to('.h1, .h-sub, .scrollcue', { opacity: 0, y: -80, ease: 'none', duration: .35 }, 0)
+      .to('.h-two', { opacity: 1, ease: 'none', duration: .3 }, .45)
+      .from('.h-two p', { scale: .9, ease: 'none', duration: .5 }, .45)
+      .to('.h-two', { opacity: 0, ease: 'none', duration: .15 }, .88);
+
+    const words = A.split(document.getElementById('sw'));
+    G.to(words, { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: '#sw', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+
+    const mm = G.matchMedia();
+    mm.add('(min-width: 801px)', () => {
+      const tr = document.getElementById('track');
+      const dist = () => tr.scrollWidth - innerWidth;
+      G.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#hz', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true,
+        onUpdate: s => { document.getElementById('prog').style.transform = `scaleX(${s.progress})`; } } });
+    });
+  } else {
+    document.querySelectorAll('.state .si').forEach(s => s.style.opacity = 1);
+  }
+}
+</script>
+</body>
+</html>

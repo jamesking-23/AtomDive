@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AtomStudio — Aurora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="core.css">
+<style>
+:root{--bg:#030512;--ink:#eef2ff;--muted:#8d97b8;--line:rgba(160,180,255,.16);--accent:#7fb2ff;--accent-ink:#030512;--fd:Sora,system-ui,sans-serif;--fb:Sora,system-ui,sans-serif;--pl-bg:#030512;--pl-ink:#eef2ff}
+#sh{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px max(24px,4vw)}
+nav .pill{display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(10,14,40,.45);backdrop-filter:blur(18px);border:1px solid var(--line)}
+nav .pill a{padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px;transition:background .4s}
+nav .pill a:hover{background:rgba(255,255,255,.08)}
+.brand{font-weight:600;font-size:19px;letter-spacing:-.02em;text-decoration:none;display:flex;gap:10px;align-items:center}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent)}
+.go{background:var(--ink)!important;color:var(--bg)}
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:120px 24px 80px;position:relative}
+.hero h1{margin:0;font-weight:300;font-size:clamp(54px,10.5vw,188px);line-height:.88;letter-spacing:-.06em}
+.hero h1 em{font-style:normal;font-weight:600}
+.hero p{max-width:540px;margin:34px auto 0;color:#c4ccec;font-size:18px;line-height:1.6}
+.hb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.b1,.b2{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;text-decoration:none;font-weight:600}
+.b1{background:var(--ink);color:var(--bg)}.b2{border:1px solid rgba(238,242,255,.3);backdrop-filter:blur(10px)}
+.solid{background:var(--bg);position:relative}
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:28px 0;white-space:nowrap}
+.mq div{display:inline-flex;gap:56px;font-size:clamp(28px,4vw,56px);font-weight:300;letter-spacing:-.04em;animation:mq 30s linear infinite;padding-right:56px}
+.mq b{font-weight:600;color:var(--accent)}
+@keyframes mq{to{transform:translateX(-100%)}}
+.sec{padding:18vh 0}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.hd h2{margin:0;font-weight:300;font-size:clamp(44px,6.4vw,110px);letter-spacing:-.06em;line-height:.9}
+.hd p{margin:0;color:var(--muted);max-width:360px}
+.flt{display:flex;gap:8px;flex-wrap:wrap}
+.flt button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;transition:all .4s var(--ease)}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px;align-items:center;width:100%;text-align:left;padding:34px 0;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;transition:opacity .5s,padding .6s var(--ease)}
+.row h3{margin:0;font-weight:300;font-size:clamp(36px,6vw,104px);letter-spacing:-.06em;line-height:.95;transition:transform .7s var(--ease)}
+.row span{color:var(--muted);font-size:15px}
+.list:hover .row{opacity:.35}.list .row:hover{opacity:1}.row:hover h3{transform:translateX(28px)}
+.row.hide{display:none}
+.pv{position:fixed;left:0;top:0;width:min(34vw,460px);aspect-ratio:4/3;border-radius:22px;pointer-events:none;z-index:40;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:4%;transform:translate(-50%,-50%) scale(0);background:var(--pc,#1f5cff);box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.pv{--mh:calc(min(34vw,460px)*.75*.84)}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6vw}
+.ab h2{position:sticky;top:18vh;margin:0;font-weight:300;font-size:clamp(44px,6vw,96px);letter-spacing:-.06em;line-height:.92;align-self:start}
+.ab .it{padding:0 0 64px;margin-bottom:64px;border-bottom:1px solid var(--line)}
+.ab .it h3{margin:0 0 14px;font-weight:600;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.03em}
+.ab .it p{margin:0;color:#c4ccec;font-size:19px;line-height:1.65}
+.cta{min-height:100vh;display:grid;place-items:center;text-align:center;padding:120px 24px}
+.cta h2{margin:0;font-weight:300;font-size:clamp(60px,12vw,220px);letter-spacing:-.07em;line-height:.84}
+.cta h2 em{font-style:normal;font-weight:600}
+.cta small{display:block;color:#c4ccec;margin-top:20px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:28px max(24px,4vw);border-top:1px solid var(--line);color:var(--muted);font-size:14px;background:var(--bg)}
+@media(max-width:800px){.ab{grid-template-columns:1fr}.ab h2{position:static}.row{grid-template-columns:1fr}.pv{display:none}nav .pill a:not(.go){display:none}}
+</style>
+</head>
+<body>
+<canvas id="sh" aria-hidden="true"></canvas>
+<nav>
+  <a class="brand" href="#top"><i></i>AtomStudio</a>
+  <div class="pill"><a href="#work">Work</a><a href="#studio">Studio</a><a class="go" href="#contact">Let’s talk</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <h1 data-intro>Software that<br><em>feels like light.</em></h1>
+    <p data-intro-fade>AtomStudio designs and engineers web platforms, mobile apps and payment systems from Kampala, for companies that refuse to settle for ordinary.</p>
+    <div class="hb" data-intro-fade><a class="b1" data-magnetic href="#work">Explore our work</a><a class="b2" data-magnetic href="https://wa.me/256700000000" target="_blank" rel="noopener">WhatsApp us</a></div>
+  </div>
+</header>
+
+<div class="solid">
+  <div class="mq" aria-hidden="true"><div>Web platforms <b>✦</b> Mobile apps <b>✦</b> Payments <b>✦</b> Product design <b>✦</b> Web platforms <b>✦</b> Mobile apps <b>✦</b> Payments <b>✦</b> Product design <b>✦</b></div><div>Web platforms <b>✦</b> Mobile apps <b>✦</b> Payments <b>✦</b> Product design <b>✦</b> Web platforms <b>✦</b> Mobile apps <b>✦</b> Payments <b>✦</b> Product design <b>✦</b></div></div>
+
+  <section class="sec wrap" id="work">
+    <div class="hd"><div><h2 data-split>Selected work</h2><p style="margin-top:16px">Sample projects — swap in your real work.</p></div>
+      <div class="flt" id="flt"><button aria-pressed="true">All</button><button aria-pressed="false">Web</button><button aria-pressed="false">Mobile</button><button aria-pressed="false">Fintech</button></div></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="sec wrap" id="studio">
+    <div class="ab">
+      <h2 data-split>A studio built for depth.</h2>
+      <div>
+        <div class="it" data-reveal><h3>Founder-led, always</h3><p>AtomStudio Ltd is a software development company in Kampala, Uganda. The people who scope your product are the people who build it.</p></div>
+        <div class="it" data-reveal><h3>Built for real conditions</h3><p>We design for budget phones, patchy networks and mobile money first, then make it beautiful everywhere else.</p></div>
+        <div class="it" data-reveal><h3>Yours to own</h3><p>Clean, documented code and infrastructure in your name. No lock-in, no mystery.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="cta" id="contact">
+  <div>
+    <h2 data-split>Let’s make<br><em>it glow.</em></h2>
+    <div class="hb"><a class="b1" data-magnetic href="https://wa.me/256700000000" target="_blank" rel="noopener" id="wab">Chat on WhatsApp</a></div>
+    <small>+256 700 000 000 (placeholder) · Kampala, Uganda</small>
+  </div>
+</section>
+<footer><span>© 2026 AtomStudio Ltd</span><span>Kampala, Uganda</span></footer>
+<div class="pv" id="pv" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="core.js"></script>
+<script>
+{
+  const A = window.Atom, G = window.gsap;
+  const list = document.getElementById('list');
+  list.innerHTML = A.P.map(p => `<button class="row" data-project="${p.id}" data-tags="${p.tags.join(' ')}" data-cursor="Open"><h3>${p.name}</h3><span>${p.line}</span><span>${p.year}</span></button>`).join('');
+  document.getElementById('flt').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#flt button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const f = b.textContent;
+    list.querySelectorAll('.row').forEach(r => r.classList.toggle('hide', f !== 'All' && !r.dataset.tags.includes(f)));
+    if (G && !A.reduce) G.from(list.querySelectorAll('.row:not(.hide)'), { y: 40, opacity: 0, stagger: .06, duration: .9, ease: 'expo.out' });
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  });
+
+  // hover preview that trails the cursor
+  const pv = document.getElementById('pv');
+  let px = 0, py = 0, tx = 0, ty = 0, on = false, cur = '';
+  addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+  list.addEventListener('mouseover', e => {
+    const r = e.target.closest('.row'); if (!r) return;
+    const p = A.P.find(q => q.id === r.dataset.project);
+    if (cur !== p.id) { cur = p.id; pv.style.setProperty('--pc', p.color); pv.innerHTML = A.mock(p); }
+    if (!on && G) G.to(pv, { scale: 1, duration: .7, ease: 'expo.out' });
+    on = true;
+  });
+  list.addEventListener('mouseleave', () => { on = false; if (G) G.to(pv, { scale: 0, duration: .5, ease: 'expo.in' }); });
+  const loop = () => { px += (tx - px) * .12; py += (ty - py) * .12; const rot = (tx - px) * .04; pv.style.left = px + 'px'; pv.style.top = py + 'px'; pv.style.rotate = Math.max(-8, Math.min(8, rot)) + 'deg'; requestAnimationFrame(loop); };
+  loop();
+
+  // aurora shader
+  const cv = document.getElementById('sh');
+  const gl = cv.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+  if (gl) {
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;
+      float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+      float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+      void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y;
+        vec2 mm=(m-.5)*vec2(r.x/r.y,1.);float d=length(p-mm);
+        p+=.08*(p-mm)/(d+.25);
+        vec2 q=vec2(fbm(p*1.6+t*.05),fbm(p*1.6-t*.04+3.1));
+        vec2 w=vec2(fbm(p*1.3+2.2*q+t*.07+1.7),fbm(p*1.3+2.2*q-t*.06+8.3));
+        float f=fbm(p*1.2+2.6*w);
+        vec3 c=mix(vec3(.01,.02,.07),vec3(.05,.13,.55),smoothstep(.2,.75,f));
+        c=mix(c,vec3(.18,.55,1.),smoothstep(.55,.95,f*w.x*1.6));
+        c=mix(c,vec3(.75,.95,1.),smoothstep(.78,1.05,f*w.y*1.9));
+        c+=vec3(.25,.45,1.)*.18/(d*6.+1.);
+        c*=1.-.55*smoothstep(.4,1.3,length(uv-.5)*1.4);
+        c+=(h(gl_FragCoord.xy+t)-.5)*.045;
+        gl_FragColor=vec4(c,1.);}`;
+    const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const ur = gl.getUniformLocation(pr, 'r'), ut = gl.getUniformLocation(pr, 't'), um = gl.getUniformLocation(pr, 'm');
+    const sc = Math.min(devicePixelRatio, 1.5) * .6;
+    const size = () => { cv.width = Math.round(cv.clientWidth * sc); cv.height = Math.round(cv.clientHeight * sc); gl.viewport(0, 0, cv.width, cv.height); };
+    const ro = new ResizeObserver(size); ro.observe(cv);
+    let mx = .5, my = .5, sx = .5, sy = .5;
+    addEventListener('mousemove', e => { mx = e.clientX / innerWidth; my = 1 - e.clientY / innerHeight; });
+    const t0 = performance.now();
+    const draw = () => { sx += (mx - sx) * .04; sy += (my - sy) * .04; gl.uniform2f(ur, cv.width, cv.height); gl.uniform1f(ut, A.reduce ? 8 : (performance.now() - t0) / 1000); gl.uniform2f(um, sx, sy); gl.drawArrays(gl.TRIANGLES, 0, 3); if (!A.reduce) requestAnimationFrame(draw); };
+    draw();
+  } else cv.style.background = 'radial-gradient(80% 60% at 50% 40%,#1b3fae,#030512)';
+
+  A.init({ intro: (tl) => { tl.from('#sh', { opacity: 0, duration: 2.4, ease: 'power2.out' }, 0); } });
+}
+</script>
+</body>
+</html>
