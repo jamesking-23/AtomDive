@@ -26,20 +26,17 @@
 .pn p{margin:14px 0 0;max-width:360px;font-size:17px;line-height:1.5;font-weight:500;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .8s var(--ease)}
 .pn.on p{opacity:1;transform:none;transition-delay:.25s}
 .pn .ic{position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.22)}
-.film{height:320vh;position:relative}
-.film .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:#140d00;color:#fff6dc}
-.film .top{display:flex;justify-content:space-between;align-items:end;padding:0 max(24px,4vw);margin-bottom:4vh;gap:20px}
-.film h2{margin:0;font-size:clamp(46px,6vw,104px);line-height:.88;color:#fcdc04}
-.film .ct{font:700 15px var(--mono);color:#ff7a45}
-.track{display:flex;gap:28px;padding:0 max(24px,4vw);width:max-content;will-change:transform}
-.fr{width:min(74vw,980px);height:62vh;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);background:#fff6dc;color:#140d00;border:0;padding:0;text-align:left;cursor:pointer;flex:none}
-.fr .tx{padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between}
-.fr .tx small{font:700 13px var(--mono);color:var(--muted)}
-.fr h3{margin:0;font-size:clamp(36px,4.4vw,76px);line-height:.88}
-.fr p{margin:14px 0 0;font-size:16px;line-height:1.5}
-.fr .go{margin-top:22px;font-weight:800}
-.fr .im{background:var(--pc);display:flex;align-items:center;justify-content:center;--mh:calc(62vh*.86)}
-.bar{height:3px;margin:5vh max(24px,4vw) 0;background:rgba(255,246,220,.16)}.bar i{display:block;height:100%;background:#fcdc04;transform-origin:left;transform:scaleX(0)}
+.work{background:#140d00;color:#fff6dc;padding-block:16vh 10vh}
+.work .hd h2{color:#fcdc04}.work .hd p{color:#b9a77c}
+.stack{position:relative}
+.sc{position:sticky;top:12vh;height:76vh;margin-bottom:6vh;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);transform-origin:50% 0;color:#140d00;border:0;padding:0;width:100%;text-align:left;cursor:pointer;font:inherit;box-shadow:0 -20px 60px rgba(0,0,0,.35)}
+.sc:last-child{margin-bottom:0}
+.sc .tx{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between}
+.sc .tx small{font:700 13px var(--mono);color:var(--muted)}
+.sc h3{margin:0;font-size:clamp(40px,5.6vw,96px);line-height:.88}
+.sc p{margin:16px 0 0;font-size:18px;line-height:1.5;max-width:440px;font-weight:500}
+.sc .go{display:inline-flex;gap:10px;align-items:center;margin-top:28px;font-weight:800}
+.sc .im{background:var(--pc);display:flex;align-items:center;justify-content:center;--mh:calc(76vh*.84)}
 .say{font-size:clamp(30px,4vw,66px);line-height:1.08;font-weight:700;letter-spacing:-.03em;margin:0;max-width:1200px}
 .say em{font-style:normal;background:#fcdc04;padding:0 .12em;border-radius:.12em}
 .dusk{height:100vh;min-height:620px;position:relative;overflow:hidden;color:#fff6dc}
@@ -48,7 +45,7 @@
 .dusk h2{margin:0;font-size:clamp(66px,13vw,240px);line-height:.82}
 .dusk .wa{background:#fcdc04;color:#140d00}
 .ph-note{line-height:1.6}.ph-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:800px){.acc{flex-direction:column;height:auto}.pn{min-height:150px}.pn p{opacity:1;transform:none}.pn h3,.pn:not(.on) h3{white-space:normal;writing-mode:horizontal-tb;transform:none}.fr{grid-template-columns:1fr;grid-template-rows:auto 1fr;width:84vw}.fr .im{--mh:calc(30vh*.86)}}
+@media(max-width:800px){.acc{flex-direction:column;height:auto}.pn{min-height:150px}.pn p{opacity:1;transform:none}.pn h3,.pn:not(.on) h3{white-space:normal;writing-mode:horizontal-tb;transform:none}.sc{grid-template-columns:1fr;grid-template-rows:auto 1fr;top:9vh;height:82vh}.sc .tx{padding:26px}.sc p{font-size:16px}.sc .go{margin-top:16px}.sc .im{--mh:calc(40vh*.84)}}
 @media (prefers-reduced-motion:reduce){.tick div{animation:none}}
 </style>
 </head>
@@ -74,10 +71,9 @@
   </div>
 </section>
 
-<section class="film" id="work"><div class="pin">
-  <div class="top"><h2 class="x">Selected work</h2><span class="ct" id="ct">01 / 04</span></div>
-  <div class="track" id="track"></div>
-  <div class="bar"><i id="fb"></i></div>
+<section class="sec work" id="work"><div class="wrap">
+  <div class="hd"><h2 class="x" data-split>Selected work</h2><p data-reveal>Tap a project to see the full story.</p></div>
+  <div class="stack" id="stack"></div>
 </div></section>
 
 <section class="sec wrap">
@@ -105,9 +101,9 @@
 
   document.querySelectorAll('.pn').forEach(p => ['pointerenter','focus'].forEach(ev => p.addEventListener(ev, () => { document.querySelectorAll('.pn').forEach(q => q.classList.toggle('on', q === p)); })));
 
-  const track = document.getElementById('track');
-  track.innerHTML = A.P.map((p, i) => `<button class="fr" data-id="${p.id}" data-cursor="Open"><div class="tx"><small>0${i + 1} · ${p.type} · ${p.year}</small><div><h3 class="x">${p.name}</h3><p>${p.line}.</p><div class="go">View project →</div></div></div><div class="im" style="--pc:${p.color}">${A.mock(p)}</div></button>`).join('');
-  track.addEventListener('click', e => { const b = e.target.closest('.fr'); if (b) A.open(b.dataset.id); });
+  const stack = document.getElementById('stack'), bgs = ['#fff6dc', '#fcdc04'];
+  stack.innerHTML = A.P.map((p, i) => `<button class="sc" data-id="${p.id}" data-cursor="Open" style="background:${bgs[i % 2]}"><div class="tx"><small>0${i + 1} · ${p.type} · ${p.year}</small><div><h3 class="x">${p.name}</h3><p>${p.line}. ${p.body.split('. ')[0]}.</p><span class="go">View project →</span></div></div><div class="im" style="--pc:${p.color}">${A.mock(p)}</div></button>`).join('');
+  stack.addEventListener('click', e => { const b = e.target.closest('.sc'); if (b) A.open(b.dataset.id); });
 
   const hero = A.scene(document.getElementById('sc'), {
     sky: ['#fcdc04', '#ffc400', '#ff8a00'], sun: '#d90000', birds: '#0b0b0b',
@@ -124,11 +120,10 @@
     ready: () => {
       hero.bind(document.getElementById('top'));
       G.to(dusk, { scroll: 1, ease: 'none', scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'bottom bottom', scrub: true } });
-      const ct = document.getElementById('ct'), fb = document.getElementById('fb');
-      G.to(track, {
-        x: () => -(track.scrollWidth - innerWidth), ease: 'none',
-        scrollTrigger: { trigger: '.film', start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true,
-          onUpdate: s => { fb.style.transform = `scaleX(${s.progress})`; const n = A.P.length; ct.textContent = `0${Math.min(n, 1 + Math.floor(s.progress * n))} / 0${n}`; } }
+      const cards = [...stack.querySelectorAll('.sc')];
+      cards.forEach((c, i) => {
+        if (i === cards.length - 1) return;
+        G.to(c, { scale: .9, ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 12%', scrub: true } });
       });
     }
   });
