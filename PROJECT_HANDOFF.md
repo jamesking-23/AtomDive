@@ -86,6 +86,20 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
   - TikTok (9:16) versions exist; no square (1:1) versions yet.
   - Some offers in the adverts ("Book before 31 Dec", "New year offer", "50%") are marketing claims the owner chose or must confirm.
 
+### Pricing (proposed 2026-12-22, owner has not confirmed)
+- Based on published Kampala agency rates (Dec 2026): basic business sites UGX 600k–900k, standard sites 1.2M–2.5M, e-commerce 1.7M–3.5M; domain about UGX 40k/yr.
+- Proposed packages (normal price → new year 50% price):
+
+  | Package | Normal | New year |
+  |---|---|---|
+  | Portfolio | 700k | 350k |
+  | Business Starter | 1.4M | 700k |
+  | Business Pro | 2.4M | 1.2M |
+  | Online Shop | from 4M | from 2M |
+
+  Apps are custom quotes from UGX 5M.
+- Terms: 50% deposit before work starts, 50% before launch, via Mobile Money.
+
 ### Next Steps
 - **Waiting on the owner:** which poster or advert they choose.
 - **Then:**
@@ -242,3 +256,14 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
 - **Decisions & Gotchas:**
   - Don't reserve TikTok's bottom caption zone on these posters; the owner prefers big, full-frame content.
   - The live artifact had a page-side save (1797903216) between publishes, and the server applied this update on top of it.
+
+### 2026-12-22 - First lead and proposed pricing
+- **Goal:** A lead came in on WhatsApp from the Instagram advert (poster 03, "We build websites"). The owner had no prices.
+- **Changes Made:**
+  - Researched Kampala market rates.
+  - Proposed a package price list and client-handling steps: qualify the lead, send an offer, take a deposit, agree scope in writing, follow up.
+  - Recorded the proposal in Section 1 under Pricing.
+- **Decisions & Gotchas:**
+  - The 50% offer must discount a believable normal price; the discounted price should still pay properly.
+  - Domain costs are passed on to the client.
+  - Don't record client names or phone numbers in this repo.
