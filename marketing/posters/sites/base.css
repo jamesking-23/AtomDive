@@ -1,0 +1,7 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{-webkit-font-smoothing:antialiased;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(60px)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:700;font-size:16px}
+.pill{display:inline-block;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
+nav{display:flex;align-items:center;justify-content:space-between}
+nav .links{display:flex;gap:34px;font-size:15px;font-weight:500}
