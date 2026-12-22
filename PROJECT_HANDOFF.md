@@ -78,17 +78,19 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
   - Board 2: 5 year-end portfolio adverts (A1 2026→2027, A2 They Googled you, A3 Send a link, A4 New year/New website, A5 Don't start 2027 invisible).
   - A4 now says "50% new year discounts."
   - Poster 03 now reads "WE BUILD WEBSITES." Its services strip still says "Web apps", which the owner may want changed.
+  - Board 3: 5 TikTok posters at 1080×1920 (T1 POV: they Google you, T2 50% off, T3 Who gets the call?, T4 3 signs you need a website, T5 We build websites with real screenshots). All push the 50% new year portfolio offer.
+  - TikTok safe zone used: key content stays within x 64–920 and y 150–1480. The right ~160px and bottom ~420px are kept clear for TikTok's buttons and caption.
 - **Known gaps:**
   - The posters are not saved in git, and their HTML depends on the canvas runtime and blob URLs.
   - No print-ready PDF or PNG exports yet.
-  - No square or story-sized social versions yet.
+  - TikTok (9:16) versions exist; no square (1:1) versions yet.
   - Some offers in the adverts ("Book before 31 Dec", "New year offer", "50%") are marketing claims the owner chose or must confirm.
 
 ### Next Steps
 - **Waiting on the owner:** which poster or advert they choose.
 - **Then:**
   - A print-ready export: PDF/PNG at A4 or A3.
-  - WhatsApp Status and Instagram sizes (1080×1920, 1080×1080).
+  - PNG exports of the TikTok posters at 1080×1920, and square 1080×1080 versions for Instagram.
   - Optionally a big "50% OFF" stamp on A4.
   - Optionally change "Web apps" to "Websites" on poster 03.
 - **Possible site follow-ups:**
@@ -219,3 +221,14 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
   - Created `PROJECT_HANDOFF.md` (this file), backfilled from the whole conversation.
   - Created `CLAUDE.md` with standing rules to keep it updated.
 - **Decisions & Gotchas:** No secrets are recorded. The posters are referenced by artifact URL, since their files aren't in git.
+
+### 2026-12-22 - TikTok posters
+- **Goal:** Poster designs for posting on TikTok.
+- **Changes Made:**
+  - Added a third canvas row "TikTok" with 5 boards at 1080×1920: `TikPOV`, `TikHalf`, `TikCV`, `TikSigns`, `TikWork` (`.dc.html`).
+  - Updated `canvas.json` (boards at y 4309, note "tiktok" at y 4109).
+- **Decisions & Gotchas:**
+  - Content is kept clear of TikTok's overlay zones: the right-side buttons, the bottom caption and the top bar. The bottom ~420px holds only background art.
+  - Every poster uses the owner's 50% new year offer.
+  - Renders were checked locally with Playwright. Artifact `/_blob/` images don't load locally, so `site/img/*.webp` was swapped in to check the crops.
+  - "Sarah" on T3 is an illustrative name, not a real person.
