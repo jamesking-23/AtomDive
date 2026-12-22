@@ -1,0 +1,221 @@
+# Atom Dive — Project Handoff
+
+AI-agnostic source of truth for this repository. Read Section 1 for where things stand; Section 2 is an append-only history.
+
+---
+
+## 1. Current State (Keep Updated)
+
+### Project Overview & Tech Stack
+- **Business:** Atom Dive (formerly "AtomStudio"), a software engineering team in Kampala, Uganda. It builds web and mobile apps (also desktop apps and product design).
+- **Brand:**
+  - Logo text is `~/atomdive` in JetBrains Mono, with `~/` in red or yellow.
+  - Headline: "Made in Uganda. / Built for the world."
+  - Description (the owner's own wording): "Atom dive is an engineering team in Uganda that partners with founders to turn ambitious ideas into fast dependable products that people love to use. We reduce every product to what matters and finish it with obsessive detail."
+- **Contacts:**
+  - WhatsApp 0700 203 841 (`wa.me/256700203841`, the main CTA).
+  - WhatsApp 0784 119 867 (`wa.me/256784119867`, the floating "Chat with us" button).
+  - Address: Kampala, Uganda. There is no team section; the owner asked for it to be removed.
+- **Deliverables:**
+  1. The marketing website in `site/`.
+  2. Poster and advert designs, kept in a Claude Design canvas artifact, not in this repo (see below).
+- **Site stack:**
+  - Static HTML/CSS/JS with no build step.
+  - GSAP 3.12.5 + ScrollTrigger (cdnjs) and Lenis 1.1.13 smooth scroll (jsdelivr).
+  - Canvas-drawn vector sun and hills intro (`scene.js`).
+  - Fonts from Google Fonts.
+- **Brand colours:** yellow `#fcdc04`, red `#d90000`, ink `#140d00`, cream `#fff6dc`, orange `#ff7a45`.
+- **Brand fonts:** Archivo (variable width), JetBrains Mono.
+
+### Architecture & Key Files
+- **`site/` (production site):**
+  - `index.html`. Sections in order: intro/hero → ticker → services accordion (Web, Mobile, Desktop apps, Product design) → `.work` stacked project cards → `#process` timeline "From idea to launch" (STAGE 1–4: Talk, Prototype, Build, Support) → about line → "Let's talk." WhatsApp section → footer "© 2026 Atom Dive · Kampala, Uganda".
+  - `core.js` exposes `window.Atom`:
+    - `P`: the project data. Each project has id, host, url, line, brief, body, did, stack and a phone flag.
+    - `mock(p)`: the screenshot frame markup.
+    - `open(id)`: the full-screen case-study overlay.
+    - `WA`, `waIcon`, `init(opts)` (Lenis, GSAP and the cursor), and `split`.
+    - The floating WhatsApp fab is created in `core.js` with the hard-coded number 0784 119 867.
+  - `scene.js`: `Atom.LOGO` and `Atom.scene`, the vector hills and sun canvas.
+  - `core.css` + `r2.css`: styles. Screenshots use `.shot` (browser frame) and `.shot-p` (phone).
+  - `img/*.webp`: real app screenshots:
+    - `pharmaxis(-m)`, `cvcertify(-m)`, `strucal(-m)`, `auditflow`.
+    - The CV-Certify verify screen shows **sample data** ("Grace Namuli"), not a real record.
+- **Projects shown:**
+  - PharmAxis: pharmacy POS, pharmaxis.shop.
+  - CV-Certify: certificate verification, https://jamesking-23.github.io/cvcertify/.
+  - StruCal: structural calculations, Next.js.
+  - Audit Flow: church and organisation audit reports.
+  - The source repos (`jamesking-23/pharmaxis`, `cvcertify`, `strucal`, `audit-flow`) were cloned read-only only to take screenshots.
+- **Cache busting:**
+  - `index.html` loads assets as `core.css?v=N`, `core.js?v=N` and so on.
+  - Bump N on every asset change: `sed -E -i "s#\?v=[0-9]+#?v=$(date +%s)#g" site/index.html`. Current value: `1797772516`.
+- **Design explorations (archive, not live):**
+  - `directions/`: round 1, 10 prototypes. Rejected.
+  - `directions2/`: round 2, 10 prototypes. **`savanna.html` is the chosen direction.**
+  - `directions3/`: round 3, realistic WebGL intros. Rejected.
+- **Hosting:**
+  - GitHub Pages via `.github/workflows/pages.yml`. It uploads `site/` on push to `claude/admiring-newton-qagzme` or `main` when `site/**` changes.
+  - Live: https://jamesking-23.github.io/AtomDive/
+  - The GitHub repo was renamed AtomStudio → **AtomDive**. GitHub redirects the old remote URL.
+  - Pages Source must stay set to "GitHub Actions".
+  - Vercel project `atomdive` (atomdive.vercel.app) exists but is **abandoned**: unreachable from the owner's network (ERR_CONNECTION_REFUSED) and not updated.
+- **Backend, database, API, env vars:** none. No secrets are needed.
+- **Posters:**
+  - They live in a private Claude Design canvas artifact: https://claude.ai/artifact/NDLnSmd1vfMe5H6VZPBnKx
+  - Files are `project/*.dc.html`, each 794×1123 (A4 ratio), with layout in `project/canvas.json`. Screenshots are uploaded as artifact blobs.
+  - The owner also edits this canvas directly from its page, so re-read the live files before changing them.
+- **Working branch:** `claude/admiring-newton-qagzme`. Don't open PRs unless asked.
+
+### What Works Now & Known Issues
+- **Working (last verified 2026-12-20, commit c1d055d):**
+  - The site renders without JS errors at 1440px and 390px wide.
+  - Project cards stack over each other on scroll, and the timeline line grows as you scroll.
+  - The case-study overlay opens without content overlapping: content stays hidden until the background wipe covers the page.
+  - Real screenshots and both WhatsApp numbers are in place, and Pages deploys succeed.
+- **Posters:**
+  - Board 1: 10 brand posters (01 Sunrise … 10 Obsessive detail).
+  - Board 2: 5 year-end portfolio adverts (A1 2026→2027, A2 They Googled you, A3 Send a link, A4 New year/New website, A5 Don't start 2027 invisible).
+  - A4 now says "50% new year discounts."
+  - Poster 03 now reads "WE BUILD WEBSITES." Its services strip still says "Web apps", which the owner may want changed.
+- **Known gaps:**
+  - The posters are not saved in git, and their HTML depends on the canvas runtime and blob URLs.
+  - No print-ready PDF or PNG exports yet.
+  - No square or story-sized social versions yet.
+  - Some offers in the adverts ("Book before 31 Dec", "New year offer", "50%") are marketing claims the owner chose or must confirm.
+
+### Next Steps
+- **Waiting on the owner:** which poster or advert they choose.
+- **Then:**
+  - A print-ready export: PDF/PNG at A4 or A3.
+  - WhatsApp Status and Instagram sizes (1080×1920, 1080×1080).
+  - Optionally a big "50% OFF" stamp on A4.
+  - Optionally change "Web apps" to "Websites" on poster 03.
+- **Possible site follow-ups:**
+  - A custom domain.
+  - Adding the 50% new year offer to the site.
+
+---
+
+## 2. Chronological Session Log (Append-Only)
+
+### 2026-12-20 - Round 1 website directions
+- **Goal:** A "premium, best-ever" website for AtomStudio (Kampala), with a tappable projects section and WhatsApp contact. The owner wanted 10 interactive samples to choose from.
+- **Changes Made:**
+  - Built `directions/` with 10 prototypes: aurora, bento, kinetic, maison, pearl, raw, singularity, swiss, terminal, tide.
+  - They share `core.css` and `core.js`, with an `index.html` picker.
+- **Decisions & Gotchas:**
+  - The owner rejected all 10 as "AI sloppy" and wanted far higher craft.
+  - They asked to drop the team section (Ezra, Victa). They liked only the Pearl intro screen.
+
+### 2026-12-20 - Round 2 directions with logo and Pearl-style intro
+- **Goal:** 10 new directions using the owner's `~/atomstudio` logo and a Pearl-style intro.
+- **Changes Made:**
+  - Built `directions2/` (bloom, clay, dusk, ember, equator, harvest, highlands, midnight, nile, savanna).
+  - Added `scene.js` (vector sky, sun and hills) and `r2.css`.
+- **Decisions & Gotchas:** The owner chose **Savanna** (option 1) with its vector sun and hills.
+
+### 2026-12-20 - Round 3 realistic intros (rejected)
+- **Goal:** Try realistic sun, rays and hills instead of vectors (4 samples).
+- **Changes Made:** Built `directions3/` (`real.html` and `realsky.js`, WebGL): golden hour, sun rays, misty ridges, acacia plain.
+- **Decisions & Gotchas:**
+  - Rejected: "let's stick with the vector images."
+  - Don't propose photoreal or WebGL intros again unless asked.
+
+### 2026-12-20 - Real site: rebrand to Atom Dive
+- **Goal:** Build the production site from Savanna with real content.
+- **Changes Made:**
+  - Created `site/`.
+  - Name Atom Dive, logo `~/atomdive`, headline "Made in Uganda.", the owner's description, web and mobile services, and Kampala, Uganda.
+  - WhatsApp 0700203841 and 0784119867.
+  - 4 projects in `core.js` `P`: PharmAxis, CV-Certify, StruCal, Audit Flow. StruCal and Audit Flow details were taken from their repos.
+- **Decisions & Gotchas:** Use the owner's wording verbatim. Don't invent statistics or clients.
+
+### 2026-12-20 - Stacked project cards and process timeline
+- **Goal:**
+  - Projects should scroll over each other (Pearl reference).
+  - Add a "From idea to launch" timeline with "Stage" in place of "Week".
+- **Changes Made:**
+  - `.work` section with sticky `.sc` cards in alternating cream and yellow that scale to 0.9 as the next one covers them.
+  - `#process` timeline, STAGE 1–4 in red, with the line `#tli` scaled by ScrollTrigger.
+
+### 2026-12-20 - Deploy and hosting
+- **Goal:** Deploy the site.
+- **Changes Made:**
+  - Deployed to Vercel (project `atomdive`).
+  - Then added `.github/workflows/pages.yml` for GitHub Pages.
+- **Decisions & Gotchas:**
+  - vercel.app gave ERR_CONNECTION_REFUSED on the owner's phone (a network block), so we moved to GitHub Pages.
+  - The first Pages run failed ("Get Pages site failed") until the owner enabled Pages with Source set to GitHub Actions. Later runs succeeded.
+  - The owner renamed the repo to AtomDive. Live URL: https://jamesking-23.github.io/AtomDive/
+
+### 2026-12-20 - Real screenshots
+- **Goal:** Replace mock visuals with real app screenshots.
+- **Changes Made:**
+  - Added `site/img/*.webp`.
+  - `mock(p)` renders a browser frame, plus a phone frame when the project has one.
+  - The overlay got a `.ov-live` "Visit …" link.
+- **Decisions & Gotchas:**
+  - PharmAxis images come from its repo's help images.
+  - CV-Certify was run locally with a faked backend, so its verify page shows sample data.
+  - StruCal was run on its Next.js dev server with the dev badge hidden.
+  - Audit Flow was shot in preview mode with a sample audit.
+  - The cloned repos are read-only references; don't commit into them.
+
+### 2026-12-20 - WhatsApp fab number and cache busting
+- **Goal:** The floating "Chat with us" button must use 0784 119 867.
+- **Changes Made:**
+  - Hard-coded the fab href in `core.js`.
+  - Added `?v=` version query strings to asset links in `index.html`.
+- **Decisions & Gotchas:**
+  - The owner still saw the old number: browser and CDN caching of `core.js`.
+  - Always bump `?v=` after editing assets.
+
+### 2026-12-20 - Case-study overlay overlap fix
+- **Goal:** Tapping "View project" briefly showed overlay content on top of the page.
+- **Changes Made:** In `core.js` `open()`:
+  - Set the content to `opacity: 0`.
+  - The background clip-path wipe runs over 1.05s with expo.inOut.
+  - Content is revealed by `delayedCall(0.8)`, then `animIn()`.
+- **Decisions & Gotchas:**
+  - Verified with frames at 250, 500, 750, 1000 and 1600ms.
+  - Commit c1d055d; Pages deploy succeeded.
+
+### 2026-12-20 - 10 brand poster samples
+- **Goal:** "Design a poster for this business, 10 samples to choose from."
+- **Changes Made:**
+  - Created a Design canvas artifact (https://claude.ai/artifact/NDLnSmd1vfMe5H6VZPBnKx) with 10 posters at 794×1123:
+    - 01 Sunrise, 02 Terminal, 03 Big type, 04 The work (real screenshots), 05 From idea to launch.
+    - 06 Swiss grid, 07 In your pocket (PharmAxis phone), 08 Let's talk (dusk), 09 Orbit, 10 Obsessive detail.
+  - Every poster has the logo, Kampala, Uganda and both numbers.
+- **Decisions & Gotchas:**
+  - No invented statistics.
+  - The poster sources live only in the artifact.
+  - Fits were first checked by calculation; later batches were rendered locally with Playwright to check overflow.
+
+### 2026-12-21 - Year-end advert posters
+- **Goal:** Aggressive, high-hook adverts to close a client before year end. Gist: "Start the new year with a personal portfolio… Call or WhatsApp". 5 samples.
+- **Changes Made:**
+  - Added a second canvas row "Year-end adverts — portfolio offer" with A1–A5: `Promo2027`, `PromoGoogle`, `PromoLink`, `PromoNew`, `PromoInvisible` (`.dc.html`).
+  - Updated `canvas.json`.
+  - Fixed stars overlapping text on A4, filled A5's empty middle with a checklist, and enlarged the phone numbers.
+- **Decisions & Gotchas:**
+  - The owner had edited the canvas from its page (`canvas.json`, BigType). Publishes conflicted, so the live files were read and merged, not overwritten.
+  - Deadlines like "Book before 31 Dec" are flagged for the owner to confirm.
+
+### 2026-12-21 - Advert A4 discount and poster 03 headline
+- **Goal:**
+  - A4: replace "built in Kampala. Book your slot before 31 December" with "50% new year discounts".
+  - Poster 03: change "WE BUILD APPS" to "WE BUILD WEBSITES".
+- **Changes Made:**
+  - A4 now reads "Personal portfolios and business websites. **50% new year discounts.**"
+  - Poster 03 headline now reads "We build websites." at 186px with font-stretch 62% so "WEBSITES." fits within the 742px margin.
+- **Decisions & Gotchas:**
+  - The live BigType file wrote `&amp;` in the font URL from the page. The server refused a publish that changed it back, so keep the live form.
+
+### 2026-12-22 - AI-agnostic handoff system
+- **Goal:** Let any AI assistant pick up the project without chat history.
+- **Changes Made:**
+  - Created `PROJECT_HANDOFF.md` (this file), backfilled from the whole conversation.
+  - Created `CLAUDE.md` with standing rules to keep it updated.
+- **Decisions & Gotchas:** No secrets are recorded. The posters are referenced by artifact URL, since their files aren't in git.
