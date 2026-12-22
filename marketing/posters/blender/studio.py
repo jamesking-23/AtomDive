@@ -168,6 +168,53 @@ def phone(img, finish='space', name='phone'):
         bt.scale = (0.0012, ln, 0.0028); bt.location = (-PW/2-0.0003 if yy<0.03 else PW/2+0.0003, yy, 0); bt.data.materials.append(M); parent(bt, root)
     return root
 
+
+def slate(img, W, H, T, r, dw, dh, dr, finish, name, island=None):
+    """generic flat device: front face +z, centred at origin"""
+    root = bpy.data.objects.new(name, None); bpy.context.collection.objects.link(root)
+    M = metal_mat(finish)
+    body = slab(name+'_body', W, H, r, T, min(0.0022, T*0.3), M, seg=20); body.location = (0,0,-T/2); parent(body, root)
+    fr = flat_rrect(name+'_front', W-0.0012, H-0.0012, r-0.0006, glass_black(), seg=20); fr.location = (0,0,T/2+0.00008); parent(fr, root)
+    d = flat_rrect(name+'_disp', dw, dh, dr, screen_mat(img, 1.0), uv=True, seg=16); d.location = (0,0,T/2+0.00016); parent(d, root)
+    bk = flat_rrect(name+'_back', W-0.0012, H-0.0012, r-0.0006, metal_mat(finish), seg=20); bk.location = (0,0,-T/2-0.00008); bk.rotation_euler = (math.pi,0,0); parent(bk, root)
+    return root
+
+def tablet(img, finish='space', name='tablet'):
+    return slate(img, 0.2476, 0.1785, 0.0061, 0.018, 0.2336, 0.2336/1.4314, 0.010, finish, name)
+
+def monitor(img, finish='silver', name='monitor', tilt=4):
+    root = bpy.data.objects.new(name, None); bpy.context.collection.objects.link(root)
+    M = metal_mat(finish)
+    PW, PH, PT, CH = 0.548, 0.418, 0.0115, 0.062   # panel w, h, thickness, chin height
+    panel = bpy.data.objects.new(name+'_panel', None); bpy.context.collection.objects.link(panel); parent(panel, root)
+    panel.location = (0, 0, 0.075 + PH/2); panel.rotation_euler = (math.radians(90 - tilt), 0, 0)
+    body = slab(name+'_pbody', PW, PH, 0.014, PT, 0.0025, M, seg=16); body.location = (0,0,-PT); parent(body, panel)
+    gh = PH - CH; gy = PH/2 - gh/2
+    gl = flat_rrect(name+'_glass', PW-0.003, gh-0.0015, 0.012, glass_black(), seg=16); gl.location = (0, gy, 0.0001); parent(gl, panel)
+    dw = 0.522; dh = dw/1.6
+    d = flat_rrect(name+'_disp', dw, dh, 0.002, screen_mat(img, 1.0), uv=True, seg=6); d.location = (0, gy, 0.0002); parent(d, panel)
+    foot = slab(name+'_foot', 0.17, 0.155, 0.02, 0.006, 0.0018, M, seg=10); foot.location = (0, 0.06, 0); parent(foot, root)
+    arm = slab(name+'_arm', 0.15, 0.26, 0.004, 0.006, 0.0015, M, seg=6)
+    arm.rotation_euler = (math.radians(108), 0, 0); arm.location = (0, 0.075, 0.125); parent(arm, root)
+    return root
+
+def keyboard(finish='silver', name='kb'):
+    root = bpy.data.objects.new(name, None); bpy.context.collection.objects.link(root)
+    M = metal_mat(finish)
+    W, D = 0.279, 0.114
+    base = slab(name+'_base', W, D, 0.008, 0.007, 0.0025, M, seg=8); parent(base, root)
+    km = mat('kbkey', base=(0.92,0.92,0.92), rough=0.45) if finish == 'silver' else key_mat()
+    y = D/2 - 0.008; kh = 0.0165
+    rows = [(14, 0.009), (14, kh), (14, kh), (13, kh), (12, kh), (None, kh)]
+    for ri,(n,hh) in enumerate(rows):
+        y -= hh/2
+        widths = [0.0165]*4 + [0.1] + [0.0165]*4 if n is None else [(W - 0.016 - (n-1)*0.0028)/n]*n
+        x = -W/2 + 0.008
+        for kw in widths:
+            k = slab(f'{name}_k{ri}_{x:.3f}', kw, hh, 0.0017, 0.0012, 0.0005, km, seg=4); k.location = (x+kw/2, y, 0.007); parent(k, root); x += kw + 0.0028
+        y -= hh/2 + 0.0024
+    return root
+
 # ---------- scene / lights ----------
 def area(name, loc, rot, size, energy, color=(1,1,1), cam_vis=False, shape='RECTANGLE', size_y=None):
     l = bpy.data.lights.new(name, 'AREA'); l.energy = energy; l.color = color; l.shape = shape; l.size = size
@@ -229,6 +276,12 @@ def run(P):
     reset(); setup(P)
     for d in P.get('laptops', []):
         o = laptop(d['img'], d.get('fin','silver'), d.get('lid', 112), name='lap%d' % id(d)); place(o, d.get('loc',(0,0,0)), d.get('rot',(0,0,0)), d.get('scale',1))
+    for d in P.get('monitors', []):
+        o = monitor(d['img'], d.get('fin','silver'), name='mon%d' % id(d)); place(o, d.get('loc',(0,0,0)), d.get('rot',(0,0,0)), d.get('scale',1))
+    for d in P.get('tablets', []):
+        o = tablet(d['img'], d.get('fin','space'), name='tab%d' % id(d)); place(o, d.get('loc',(0,0,0)), d.get('rot',(0,0,0)), d.get('scale',1))
+    for d in P.get('keyboards', []):
+        o = keyboard(d.get('fin','silver'), name='kb%d' % id(d)); place(o, d.get('loc',(0,0,0)), d.get('rot',(0,0,0)), d.get('scale',1))
     for d in P.get('phones', []):
         o = phone(d['img'], d.get('fin','space'), name='ph%d' % id(d)); place(o, d.get('loc',(0,0,0)), d.get('rot',(0,0,0)), d.get('scale',1))
     s = bpy.context.scene; s.render.filepath = P['out']

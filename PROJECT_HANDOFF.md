@@ -84,6 +84,10 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
     - 4 December discount posters with laptop and phone mockups (DecSplit, DecNight, DecFestive, DecTag).
     - 4 case-study posters (ProjPharm, ProjCV, ProjStru, ProjAudit).
     - v3 (current): Blender Cycles renders of modelled laptops and phones showing 5 fictional sample sites (restaurant, salon, school, hotel, shop). The C row is now "Websites by industry" (restaurant, salon, school, hotel), marked "Sample design". The pipeline lives in `marketing/posters/` (see its README).
+  - Square posters at 1080×1080, added because the owner wants this format too:
+    - 4 package comparisons with 3 tiers each and Business marked "Most popular" (SqPkCream, SqPkDark, SqPkYellow, SqPkRed).
+    - 4 discount posters with Blender renders of a desktop, tablet and phone: was 700,000, now 350,000, "5-page business website" (SqDiscCream, SqDiscDark, SqDiscYellow, SqDiscRed).
+    - Built by `marketing/posters/gen/sq.py`.
   - TikTok layout (owner's preference): content fills the full height, from the logo at y 130 to a large WhatsApp box ending at y 1800. Text width is x 64–964, and type was enlarged. The owner rejected leaving the bottom ~420px empty for TikTok's caption area.
 - **Known gaps:**
   - The posters are not saved in git, and their HTML depends on the canvas runtime and blob URLs.
@@ -312,4 +316,16 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
   - Clear the `_mcache` material cache on each scene reset, or Blender raises "StructRNA has been removed".
   - Feather the edges of crops of shadow-catcher renders; a hard crop cuts the soft shadow.
   - CSS fake floor shadows were removed wherever the render has real shadows.
+
+### 2026-12-22 - Square package and discount posters
+- **Goal:** The owner sent two of a competitor's square posters (a 3-tier package card and a "May special discount" with desktop, tablet and phone) and asked for samples like them. Only the format and information are used; the design is our own.
+- **Changes Made:**
+  - Added `monitor()` (16:10 panel, chin, foot and arm), `tablet()` and `keyboard()` to `blender/studio.py`.
+  - Added tablet screenshots (`*-t.png`, 1440×1006 @1.2).
+  - Rendered the X1–X4 desktop scenes (`shotsX.json`) at about 90 s each.
+  - Added 8 square boards in two new canvas rows: the package row at y 11929 and the discount row at y 13459. Blob ids are in `gen/blobsX.json`.
+- **Decisions & Gotchas:**
+  - No email or website on the posters: the owner has no domain yet, and their personal email must never be used.
+  - Contacts are the two WhatsApp numbers plus "Kampala, Uganda".
+  - The "Online Shop" tier lists only features we can deliver (WhatsApp orders); no payment integration is promised.
 
