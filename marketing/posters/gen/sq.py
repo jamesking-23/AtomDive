@@ -7,7 +7,7 @@ def imgX(k, w, alt, extra=''):
 def pageQ(bg, body):
     return f'<div style="width: 1080px; height: 1080px; position: relative; overflow: hidden; background: {bg}; font-family: Archivo, sans-serif">\n{body}\n</div>'
 def writeQ(name, title, html):
-    out = subprocess.run(['gen/wrapQ.sh', title], input=html, capture_output=True, text=True).stdout
+    out = defont(subprocess.run(['gen/wrapQ.sh', title], input=html, capture_output=True, text=True).stdout)
     open(f'project/{name}.dc.html', 'w').write(out)
 def tick(col, bg, s=20):
     return f'<svg aria-hidden="true" width="{s}" height="{s}" viewBox="0 0 20 20" style="flex: none"><circle cx="10" cy="10" r="10" fill="{bg}"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="{col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -124,5 +124,44 @@ def discounts():
          '50% off<br>websites.', 128, 'This December only', K, C, 'rgba(255,246,220,0.55)', Y, K, K, Y, dark=False, tick_c=(Y, K))
     disc('SqDiscRed', 'Square discount — Get online before 2027', 'radial-gradient(110% 80% at 70% 40%, #c00000 0%, #6e0000 85%)', C, 'rgba(255,246,220,0.65)', '#ffe7a8', '#ffe7a8', 'X4',
          'Online<br>before 2027.', 112, 'New year special', '#fff6dc', '#3a0a0a', 'rgba(58,10,10,0.6)', '#a30d0d', '#fff6dc', '#ffe7a8', '#7a0000', tick_c=('#7a0000', '#ffe7a8'))
+
+
+# ---- light overrides ----
+SUBK = 'rgba(20,13,0,0.6)'
+def q2():
+    b = f'<div style="position: absolute; left: 340px; top: -140px; width: 400px; height: 400px; border-radius: 50%; background: {Y}"></div>'
+    b += topbarQ(K, R, 'Website packages', R)
+    b += ab(0, 104, f"""<div style="width: 1080px; text-align: center"><div style="font: italic 400 70px {SERIF}; line-height: 1; color: {K}">Choose your</div>
+      <div style="font: 900 170px Archivo, sans-serif; font-stretch: 66%; letter-spacing: -0.05em; line-height: 0.84; color: {K}; text-transform: uppercase">Package<span style="color: {R}">.</span></div></div>""")
+    b += cards(dict(side_bg='#ffffff', side_fg=K, side_sub=SUBK, side_line='rgba(20,13,0,0.1)', side_shadow='box-shadow: 0 14px 30px rgba(30,40,60,0.08);',
+                    mid_bg=Y, mid_fg=K, mid_sub=SUBK, mid_line='rgba(20,13,0,0.14)', mid_acc=K,
+                    tick_side=('#fff', K), tick_mid=(Y, K), strike=R, ribbon_bg=K, ribbon_fg=Y), top=408)
+    b += footQ(K, SUBK, K, Y, 'December: everything<br>half price', SUBK)
+    b += grain(0.2, 'multiply')
+    writeQ('SqPkDark', 'Square packages — Choose your package', pageQ('#eef1f4', b))
+
+def q4():
+    b = ab(640, 96, img('P1', 400, 'Laptop and phone showing a sample shop website'))
+    b += topbarQ(K, R, '', K)
+    b += ab(56, 110, f"""<div style="font: italic 400 58px {SERIF}; line-height: 1; color: {K}">Pick a package.</div>
+      <div style="font: 900 96px Archivo, sans-serif; font-stretch: 66%; letter-spacing: -0.045em; line-height: 0.86; color: {R}; text-transform: uppercase">Go online<br>this December</div>""")
+    b += cards(dict(side_bg='#ffffff', side_fg=K, side_sub=SUBK, side_line='rgba(20,13,0,0.1)', side_shadow='box-shadow: 0 14px 30px rgba(120,20,20,0.08);',
+                    mid_bg=R, mid_fg='#fff', mid_sub='rgba(255,255,255,0.7)', mid_line='rgba(255,255,255,0.22)', mid_acc='#fff',
+                    tick_side=('#fff', R), tick_mid=(R, '#fff'), strike=R, ribbon_bg=K, ribbon_fg=Y), top=420)
+    b += footQ(K, SUBK, R, '#fff', 'Free domain &amp; hosting<br>for the first year', SUBK)
+    b += grain(0.2, 'multiply')
+    writeQ('SqPkRed', 'Square packages — Go online this December', pageQ('#fbefec', b))
+
+def discounts():
+    INK = '#22180a'
+    disc('SqDiscCream', 'Square discount — Half price website', '#f6f1e7', INK, 'rgba(34,24,10,0.6)', R, R, 'X1',
+         'Half price<br>website.', 128, 'December special', INK, C, 'rgba(255,246,220,0.55)', Y, INK, R, '#fff', dark=False, tick_c=('#fbf6ea', R))
+    disc('SqDiscDark', 'Square discount — December deal', '#eaf0f4', K, SUBK, R, R, 'X2',
+         'December<br>deal.', 128, 'Limited time offer', Y, K, 'rgba(20,13,0,0.6)', K, Y, Y, K, dark=False, tick_c=('#eaf0f4', K),
+         glow=f'<div style="position: absolute; left: 600px; top: 250px; width: 520px; height: 520px; border-radius: 50%; background: {Y}"></div>')
+    disc('SqDiscYellow', 'Square discount — 50% off', Y, K, 'rgba(20,13,0,0.6)', R, R, 'X3',
+         '50% off<br>websites.', 128, 'This December only', K, C, 'rgba(255,246,220,0.55)', Y, K, K, Y, dark=False, tick_c=(Y, K))
+    disc('SqDiscRed', 'Square discount — Get online before 2027', '#fbefec', K, SUBK, R, R, 'X4',
+         'Online<br>before 2027.', 112, 'New year special', R, '#fff', 'rgba(255,255,255,0.75)', '#fff', R, R, '#fff', dark=False, tick_c=('#fbefec', R))
 
 q1(); q2(); q3(); q4(); discounts()

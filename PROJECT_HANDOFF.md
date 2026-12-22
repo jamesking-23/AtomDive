@@ -329,3 +329,13 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
   - Contacts are the two WhatsApp numbers plus "Kampala, Uganda".
   - The "Online Shop" tier lists only features we can deliver (WhatsApp orders); no payment integration is promised.
 
+### 2026-12-22 - Style rule: no script/italic serif, light backgrounds
+- **Goal:** Owner feedback: curly italic serif fonts "are associated a lot with Claude", and dark backgrounds look AI-made. Wants more light posters.
+- **Changes Made:**
+  - In `gen/art.py`, `defont()` converts every Instrument Serif italic to upright Archivo (600/700, about 0.74× size) and drops the font link; `write()` and `sq.py`'s `writeQ()` both call it.
+  - A "LIGHT OVERRIDES" block in art.py redefines d1, d3, d4, p1, p4 and case() to use light paper, sky or tinted backgrounds. The sq.py overrides redefine q2, q4 and discounts() the same way.
+  - Sample sites: Fraunces, Cormorant and Playfair were swapped for Bricolage Grotesque, Manrope and DM Sans, and all text is upright (`*{font-style:normal!important}`). The screens were re-shot and all 15 Blender scenes re-rendered (new blob ids in blobs3d.json and blobsX.json).
+- **Decisions & Gotchas:**
+  - **Standing style rule:** no script or italic serif fonts anywhere, and prefer light backgrounds. Dark is allowed only for small accents such as cards and footer bands.
+  - Sizes in `defont` are derived from the serif sizes, so check line wraps after changing them.
+

@@ -29,8 +29,18 @@ def price(old, new, c, sub, strike=R, ns=96, lab='Websites from'):
       <div style="display: flex; align-items: baseline; gap: 10px; color: {c}"><span style="font: 700 22px {MONO}; letter-spacing: 0.1em">UGX</span><span style="font: 900 {ns}px Archivo, sans-serif; font-stretch: 75%; letter-spacing: -0.04em; line-height: 0.95">{new}</span></div></div>'''
 def page(bg, body):
     return f'<div style="width: 1080px; height: 1350px; position: relative; overflow: hidden; background: {bg}; font-family: Archivo, sans-serif">\n{body}\n</div>'
+
+import re as _re
+def defont(html):
+    """replace the serif italic with Archivo (no script/curly type anywhere)"""
+    def f(m):
+        n = int(m.group(2)); w = 700 if n >= 40 else 600
+        return f"font: {w} {round(n*0.74)}px Archivo, sans-serif; letter-spacing: -0.03em"
+    html = _re.sub(r"font: (italic )?400 (\d+)px 'Instrument Serif', serif", f, html)
+    html = html.replace('&family=Instrument+Serif:ital@0;1', '').replace('&amp;family=Instrument+Serif:ital@0;1', '')
+    return html
 def write(name, title, html):
-    out = subprocess.run(['gen/wrapA.sh', title], input=html, capture_output=True, text=True).stdout
+    out = defont(subprocess.run(['gen/wrapA.sh', title], input=html, capture_output=True, text=True).stdout)
     open(f'project/{name}.dc.html', 'w').write(out)
 def sunglow(x, y, r=620, a=1.0):
     return f'<div style="position: absolute; left: {x-r}px; top: {y-r}px; width: {2*r}px; height: {2*r}px; border-radius: 50%; background: radial-gradient(circle, rgba(252,220,4,{0.95*a}) 0%, rgba(255,150,40,{0.7*a}) 14%, rgba(255,122,69,{0.42*a}) 28%, rgba(217,0,0,{0.2*a}) 44%, rgba(217,0,0,0) 68%)"></div>'
@@ -200,6 +210,109 @@ def case(c):
         <div style="margin-top: 8px; font: 800 26px Archivo, sans-serif; color: {ac}">Websites from UGX 350,000</div></div></div>''')
     b += ab(64, 1232, f'<div style="width: 952px; display: flex; justify-content: space-between; align-items: center">{contact(fg, sub, ac, "#120a05" if name=="ProjPharm" else "#0a1430" if name=="ProjStru" else "#2a1636" if name=="ProjAudit" else "#fdf1ec", 34)}{label("Sample design · Atom Dive", sub, 12)}</div>')
     b += grain(0.16 if dark else 0.2, 'overlay' if dark else 'multiply')
+    write(name, f'For {num} — Your {title}', page(bg, b))
+
+
+# ================= LIGHT OVERRIDES (owner: no dark backgrounds) =================
+PAPER, SKY, SAND, MINT = '#f6f1e7', '#eaf0f4', '#f4ebdc', '#e9f2ec'
+INK = K; SUBK = 'rgba(20,13,0,0.6)'
+def sun(x, y, r, col=Y, op=1):
+    return f'<div style="position: absolute; left: {x-r}px; top: {y-r}px; width: {2*r}px; height: {2*r}px; border-radius: 50%; background: {col}; opacity: {op}"></div>'
+
+def d1():
+    b = sun(560, 790, 330)
+    b += topbar(INK, R, 'December · 50% off', R)
+    b += ab(64, 140, f"""<div style="font: 900 172px Archivo, sans-serif; font-stretch: 72%; letter-spacing: -0.045em; line-height: 0.84; color: {INK}; text-transform: uppercase">Half price<span style="color: {R}">.</span></div>
+      <div style="margin-top: 14px; font: italic 400 120px {SERIF}; line-height: 0.9; color: {R}">Full craft.</div>""")
+    b += ab(40, 500, img('D1', 1000, 'Laptop and phone showing a sample hotel website'))
+    b += ab(64, 1112, f'<div style="width: 952px; display: flex; justify-content: space-between; align-items: flex-end">{price("700,000", "350,000", INK, SUBK, ns=92)}{contact(INK, SUBK, INK, Y, 38)}</div>')
+    b += grain(0.2, 'multiply')
+    write('DecSplit', 'December — Half price, full craft', page(PAPER, b))
+
+def d3():
+    b = ab(-30, 520, f'<div style="font: 900 470px Archivo, sans-serif; font-stretch: 70%; letter-spacing: -0.05em; line-height: 0.8; color: transparent; -webkit-text-stroke: 2px rgba(20,13,0,0.09)">2027</div>')
+    b += topbar(INK, R, 'New year · New website', R)
+    b += ab(64, 140, f"""<div style="font: 900 172px Archivo, sans-serif; font-stretch: 72%; letter-spacing: -0.045em; line-height: 0.84; color: {INK}; text-transform: uppercase">Start 2027</div>
+      <div style="margin-top: 14px; font: italic 400 120px {SERIF}; line-height: 0.9; color: #e0551f">already online.</div>""")
+    b += ab(10, 500, img('D3', 1060, 'Laptop and phone showing a sample school website'))
+    b += ab(64, 1112, f'<div style="width: 952px; display: flex; justify-content: space-between; align-items: flex-end">{price("700,000", "350,000", INK, SUBK, ns=92, lab="December price from")}{contact(INK, SUBK, "#e0551f", "#fff", 38)}</div>')
+    b += grain(0.2, 'multiply')
+    write('DecFestive', 'December — Start 2027 already online', page(SKY, b))
+
+def d4():
+    GOLD = '#b8862b'
+    star = lambda x, y, sz, o: ab(x, y, f'<svg aria-hidden="true" width="{sz}" height="{sz}" viewBox="0 0 20 20"><path d="M10 0C10.6 6.5 13.5 9.4 20 10 13.5 10.6 10.6 13.5 10 20 9.4 13.5 6.5 10.6 0 10 6.5 9.4 9.4 6.5 10 0z" fill="{GOLD}"/></svg>', f'; opacity: {o}')
+    b = ''.join(star(*a) for a in [(900, 170, 46, 0.9), (968, 260, 20, 0.6), (850, 300, 14, 0.5), (960, 560, 30, 0.7)])
+    b += topbar(INK, R, 'The December gift', R)
+    b += ab(64, 150, f"""<div style="font: italic 400 112px {SERIF}; line-height: 0.95; color: {INK}">The gift your</div>
+      <div style="font: 900 196px Archivo, sans-serif; font-stretch: 70%; letter-spacing: -0.045em; line-height: 0.82; color: {R}; text-transform: uppercase">Business</div>
+      <div style="font: italic 400 112px {SERIF}; line-height: 0.95; color: {INK}">deserves.</div>""")
+    b += ab(60, 560, img('D4', 960, 'Gold laptop and phone showing a sample restaurant website'))
+    b += ab(64, 1112, f'<div style="width: 952px; display: flex; justify-content: space-between; align-items: flex-end">{price("700,000", "350,000", INK, SUBK, ns=92, lab="A website from")}{contact(INK, SUBK, R, "#fff", 38)}</div>')
+    b += grain(0.2, 'multiply')
+    write('DecTag', 'December — The gift your business deserves', page('#fbf1ea', b))
+
+def p1():
+    b = sun(540, 560, 250)
+    b += topbar(INK, R, 'Website packages · December', R)
+    b += ab(64, 130, f'<div style="font: 900 150px Archivo, sans-serif; font-stretch: 70%; letter-spacing: -0.045em; line-height: 0.84; color: {INK}; text-transform: uppercase">Three ways</div><div style="font: italic 400 112px {SERIF}; line-height: 0.95; color: {R}">to go online.</div>')
+    b += ab(250, 360, img('P1', 600, 'Laptop and phone showing a sample shop website'))
+    cols = ''
+    for i, (n, o, p, f) in enumerate(PK):
+        hot = i == 1
+        feats = ''.join(f'<div style="padding: 9px 0; border-top: 1px solid rgba(20,13,0,0.12); font-size: 19px; color: {INK}">{x}</div>' for x in f)
+        cols += f"""<div style="padding: 26px 26px 18px; border-radius: 10px; {'background: ' + Y + ';' if hot else 'background: #fff; box-shadow: 0 10px 30px rgba(60,40,10,0.08);'}">
+          <div style="display: flex; justify-content: space-between">{label(f'0{i+1} · {n}', INK, 14, '0.16em')}{label('Best value', R, 12) if hot else ''}</div>
+          <div style="margin-top: 16px; font: 600 21px Archivo, sans-serif; color: {SUBK}; text-decoration: line-through; text-decoration-color: {R}; text-decoration-thickness: 2px">{o}</div>
+          <div style="font: 900 66px Archivo, sans-serif; font-stretch: 70%; letter-spacing: -0.04em; line-height: 0.95; color: {INK}">{p}</div>
+          {label('UGX', SUBK, 13)}
+          <div style="margin-top: 14px">{feats}</div></div>"""
+    b += ab(64, 830, f'<div style="width: 952px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">{cols}</div>')
+    b += ab(64, 1206, f'<div style="width: 952px; display: flex; justify-content: space-between; align-items: center">{contact(INK, SUBK, INK, Y, 38)}<div style="font: italic 400 30px {SERIF}; color: {SUBK}; text-align: right; line-height: 1.15">Free domain &amp; hosting<br>for the first year</div></div>')
+    b += grain(0.2, 'multiply')
+    write('PkCards', 'Packages — Three ways to go online', page(PAPER, b))
+
+def p4():
+    b = sun(540, 330, 300, Y, 1)
+    b += topbar(INK, R, 'Choose your website', R)
+    b += ab(0, 150, f"""<div style="width: 1080px; text-align: center"><div style="font: italic 400 120px {SERIF}; line-height: 0.9; color: {INK}">Pick your</div>
+      <div style="font: 900 220px Archivo, sans-serif; font-stretch: 66%; letter-spacing: -0.05em; line-height: 0.82; color: {INK}; text-transform: uppercase">Website<span style="color: {R}">.</span></div></div>""")
+    cards = ''
+    for i, (n, o, p, f) in enumerate(PK):
+        hot = i == 1
+        cards += f"""<div style="padding: 26px 34px; border-radius: 18px; background: {INK if hot else '#fff'}; {'' if hot else 'box-shadow: 0 10px 30px rgba(30,40,60,0.08);'} display: grid; grid-template-columns: 70px 1fr auto; gap: 16px; align-items: center">
+          <div style="font: 900 60px Archivo, sans-serif; font-stretch: 70%; color: {Y if hot else 'rgba(20,13,0,0.3)'}; line-height: 1">{i+1}</div>
+          <div><div style="display: flex; gap: 12px; align-items: center"><span style="font: 800 34px Archivo, sans-serif; letter-spacing: -0.02em; color: {C if hot else INK}">{n}</span>{f'<span style="font: 700 12px {MONO}; letter-spacing: 0.16em; color: {K}; background: {Y}; padding: 5px 8px; border-radius: 4px">BEST VALUE</span>' if hot else ''}</div>
+            <div style="margin-top: 4px; font-size: 18px; color: {'rgba(255,246,220,0.7)' if hot else SUBK}">{' · '.join(f)}</div></div>
+          <div style="text-align: right"><div style="font: 600 19px Archivo, sans-serif; color: {'rgba(255,246,220,0.5)' if hot else SUBK}; text-decoration: line-through; text-decoration-color: {R}; text-decoration-thickness: 2px">UGX {o}</div>
+            <div style="font: 900 58px Archivo, sans-serif; font-stretch: 75%; letter-spacing: -0.035em; line-height: 0.95; color: {Y if hot else INK}">{p}</div></div></div>"""
+    b += ab(64, 560, f'<div style="width: 952px; display: flex; flex-direction: column; gap: 16px">{cards}</div>')
+    b += ab(64, 1060, f'<div style="width: 952px">{hr(INK, 0.2)}<div style="margin-top: 24px; display: flex; justify-content: space-between; align-items: center">{contact(INK, SUBK, INK, Y, 38)}<div style="font: italic 400 30px {SERIF}; color: {SUBK}; text-align: right; line-height: 1.15">Every package:<br>free domain &amp; hosting, year one</div></div></div>')
+    b += ab(64, 1250, label('December offer · Prices in UGX · Kampala, Uganda', 'rgba(20,13,0,0.45)', 12))
+    b += grain(0.2, 'multiply')
+    write('PkTickets', 'Packages — Pick your website', page(SKY, b))
+
+CS = [
+ ('ProjPharm', 'C1', 'restaurant', 'Fully booked, every night.', ['Menu & prices online', 'Table bookings on WhatsApp', 'Found on Google Maps'], 'Restaurants', '#f8ebe0', '#d4541c', '#2a1208', 'rgba(42,18,8,0.6)', '#fff', False),
+ ('ProjCV', 'C2', 'salon', 'Booked solid, all week.', ['Online appointments', 'Services & price list', 'Gallery of your work'], 'Salons & spas', '#fbeeea', '#c2417a', '#3b1830', 'rgba(59,24,48,0.6)', '#fff', False),
+ ('ProjStru', 'C3', 'school', 'Parents find you first.', ['Admissions & fees page', 'News, events & results', 'Campus photo gallery'], 'Schools', '#e8eff8', '#1f4fb8', '#0f1f3d', 'rgba(15,31,61,0.6)', '#fff', False),
+ ('ProjAudit', 'C4', 'hotel', 'Rooms that book themselves.', ['Rooms, photos & rates', 'Booking requests to WhatsApp', 'Maps, reviews & directions'], 'Hotels & lodges', '#f3ece1', '#b5532f', '#2a1636', 'rgba(42,22,54,0.6)', '#fff', False),
+]
+def case(c):
+    name, rk, title, tag, feats, num, bg, ac, fg, sub, ifg, _ = c
+    b = sun(540, 760, 280, ac, 0.12)
+    b += topbar(fg, ac, f'Websites for {num}', ac)
+    b += ab(64, 140, f"""<div style="font: italic 400 76px {SERIF}; line-height: 1; color: {fg}">Your</div><div style="font: 900 168px Archivo, sans-serif; font-stretch: 66%; letter-spacing: -0.05em; line-height: 0.82; color: {fg}; text-transform: uppercase">{title}<span style="color: {ac}">.</span></div>
+      <div style="margin-top: 14px; font: italic 400 58px {SERIF}; line-height: 1; color: {ac}">{tag}</div>""")
+    w = 860 if rk == 'C3' else 960
+    b += ab((1080 - w)//2, 460, img(rk, w, f'Sample {title} website on a laptop and phone, designed by Atom Dive'))
+    fl = ''.join(f'<div style="padding: 8px 0; border-top: 1px solid {sub}; font: 500 19px Archivo, sans-serif; color: {fg}">{x}</div>' for x in feats)
+    b += ab(64, 1060, f"""<div style="width: 952px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end">
+      <div>{label('What you get', sub, 13)}<div style="margin-top: 10px">{fl}</div></div>
+      <div style="text-align: right"><div style="font: italic 400 44px {SERIF}; line-height: 1; color: {fg}">Want one like this?</div>
+        <div style="margin-top: 8px; font: 800 26px Archivo, sans-serif; color: {ac}">Websites from UGX 350,000</div></div></div>""")
+    b += ab(64, 1232, f'<div style="width: 952px; display: flex; justify-content: space-between; align-items: center">{contact(fg, sub, ac, ifg, 34)}{label("Sample design · Atom Dive", sub, 12)}</div>')
+    b += grain(0.2, 'multiply')
     write(name, f'For {num} — Your {title}', page(bg, b))
 
 for f in [d1, d2, d3, d4, p1, p2, p3, p4]: f()
