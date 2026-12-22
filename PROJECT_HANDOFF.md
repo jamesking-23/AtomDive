@@ -79,7 +79,7 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
   - A4 now says "50% new year discounts."
   - Poster 03 now reads "WE BUILD WEBSITES." Its services strip still says "Web apps", which the owner may want changed.
   - Board 3: 5 TikTok posters at 1080×1920 (T1 POV: they Google you, T2 50% off, T3 Who gets the call?, T4 3 signs you need a website, T5 We build websites with real screenshots). All push the 50% new year portfolio offer.
-  - TikTok safe zone used: key content stays within x 64–920 and y 150–1480. The right ~160px and bottom ~420px are kept clear for TikTok's buttons and caption.
+  - TikTok layout (owner's preference): content fills the full height, from the logo at y 130 to a large WhatsApp box ending at y 1800. Text width is x 64–964, and type was enlarged. The owner rejected leaving the bottom ~420px empty for TikTok's caption area.
 - **Known gaps:**
   - The posters are not saved in git, and their HTML depends on the canvas runtime and blob URLs.
   - No print-ready PDF or PNG exports yet.
@@ -232,3 +232,13 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
   - Every poster uses the owner's 50% new year offer.
   - Renders were checked locally with Playwright. Artifact `/_blob/` images don't load locally, so `site/img/*.webp` was swapped in to check the crops.
   - "Sarah" on T3 is an illustrative name, not a real person.
+
+### 2026-12-22 - TikTok posters: fill the full height
+- **Goal:** The owner said the empty bottom space pushed the content up and made it hard to see.
+- **Changes Made:**
+  - Rebuilt all 5 TikTok posters from the generator script (scratchpad `gen/tik.py`, not in the repo). Each is a flex column with space-between, from y 130 to y 1800.
+  - Bigger type: headlines 130–200px, the 50% at 520px, phone numbers at 84px.
+  - On T2, lowered the hills and sun so they don't cut into the text.
+- **Decisions & Gotchas:**
+  - Don't reserve TikTok's bottom caption zone on these posters; the owner prefers big, full-frame content.
+  - The live artifact had a page-side save (1797903216) between publishes, and the server applied this update on top of it.
