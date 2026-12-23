@@ -376,3 +376,15 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
   - Per the privacy rule, the client name and its files are kept out of the repo. Source is only in the session scratchpad (sites/conrad*.html, gen/cc.py) and the canvas.
   - The poster shows Atom Dive's logo and contacts only. The sample site has no real phone number, address or reviews for the client.
 
+### 2026-12-23 - "Your website stays awake" photo poster
+- **Goal:** A poster built on an owner-supplied photo (a laptop glowing in a dark room) with the top line "websites stay awake so you sleep well" and the bottom line "get yours today".
+- **Changes Made:**
+  - `gen/awake.py` crops the photo to 1080×1200 and places it at y 150 on black so the laptop clears the headline.
+  - Text, top to bottom:
+    - "YOUR WEBSITE STAYS AWAKE.", then "So you can sleep well." with a sky-to-orange gradient that matches the screen glow;
+    - "GET YOURS TODAY." with contacts and "from UGX 350,000".
+  - Added as board K2 on the client-samples row (x 1160, y 18589). PNG is at `marketing/posters/carousel/Awake.png`.
+- **Decisions & Gotchas:**
+  - Dark background on purpose, because the owner supplied the photo; the light-background preference doesn't apply.
+  - The small line claims only what a website does ("showing your prices and taking orders at 2 a.m."), not answering customers.
+
