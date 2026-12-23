@@ -350,3 +350,21 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
   - Slide 3 promises "See your design before you pay" (from the trust advice) and "Free domain & hosting, year one". The owner should confirm both before posting.
   - The checker's EDGE flags on Car* are expected: the other slides' content sits off-board in the panorama.
 
+### 2026-12-23 - Carousel B: "How it works" (4 slides)
+- **Goal:** The owner loved the seamless carousel concept and asked for another.
+- **Changes Made:**
+  - `gen/car2.py` builds a 4320×1350 panorama cut into 4 slides (Car2Hook, Car2Tell, Car2Build, Car2Live) on a pale sky background.
+  - What ties the slides together:
+    - a dotted timeline with numbered nodes 01–04 runs along the bottom of all slides and ends at a red "LIVE" tag;
+    - the X1 desktop scene crosses the 1|2 seam, the yellow sun crosses 2|3, and the D1 laptop crosses 3|4.
+  - Slide content:
+    1. Hook "One message. A website that sells." with a WhatsApp chat mock for a fictional bakery.
+    2. Steps 01 Send "WEBSITE" and 02 See it first.
+    3. Step 03 with a "Your website 80%" build-progress card.
+    4. Step 04, the price card (700k → 350k) and the WhatsApp CTA.
+  - Canvas row: note at y 16589, boards at y 16789. PNGs are in `marketing/posters/carousel/`.
+- **Decisions & Gotchas:**
+  - car2.py execs car.py's helpers (everything before `P = ''`) and adds the blobsX ids to `A`.
+  - `gen/chkCar.sh` is now set up for Car2. Change its glob and file list to re-check carousel A.
+  - Step 02 again promises a preview before payment; the owner should confirm.
+
