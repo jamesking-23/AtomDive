@@ -339,3 +339,14 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
   - **Standing style rule:** no script or italic serif fonts anywhere, and prefer light backgrounds. Dark is allowed only for small accents such as cards and footer bands.
   - Sizes in `defont` are derived from the serif sizes, so check line wraps after changing them.
 
+### 2026-12-23 - 3-slide website carousel
+- **Goal:** A scroll-stopping 3-slide carousel (1080×1350) selling Atom Dive websites.
+- **Changes Made:**
+  - `gen/car.py` builds one 3240×1350 panorama and cuts it into 3 boards (CarHook, CarTurn, CarOffer). The C2 salon laptop render crosses the 1|2 seam and a yellow sun crosses the 2|3 seam, so swiping feels continuous.
+  - Story arc: (1) "Your customers are Googling you" with a search card where the fictional Lumière salon beats an "INVISIBLE" business; (2) "They booked the one with a website" with 4 benefits; (3) "Half price. This month." with 3 tiers and a WhatsApp CTA ("Send WEBSITE").
+  - The canvas gets a new row: note at y 14789, boards edge to edge at y 14989. PNG exports are in `marketing/posters/carousel/`.
+- **Decisions & Gotchas:**
+  - The search card is generic (no Google logo or branding).
+  - Slide 3 promises "See your design before you pay" (from the trust advice) and "Free domain & hosting, year one". The owner should confirm both before posting.
+  - The checker's EDGE flags on Car* are expected: the other slides' content sits off-board in the panorama.
+
