@@ -368,3 +368,11 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
   - `gen/chkCar.sh` is now set up for Car2. Change its glob and file list to re-check carousel A.
   - Step 02 again promises a preview before payment; the owner should confirm.
 
+### 2026-12-23 - Client sample poster (bakery)
+- **Goal:** A "WANT SUCH A WEBSITE?" poster showing a sample landing page made for a prospective bakery client, on a laptop with a phone beside it.
+- **Changes Made:**
+  - Built a sample bakery landing page (desktop + mobile) with an SVG drip-cake hero, rendered it as a Blender laptop + phone scene (C2 camera, gold phone), and added a 1080×1350 poster as a new "Client samples" canvas row (note y 18389, board y 18589).
+- **Decisions & Gotchas:**
+  - Per the privacy rule, the client name and its files are kept out of the repo. Source is only in the session scratchpad (sites/conrad*.html, gen/cc.py) and the canvas.
+  - The poster shows Atom Dive's logo and contacts only. The sample site has no real phone number, address or reviews for the client.
+
