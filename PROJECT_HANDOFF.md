@@ -398,3 +398,15 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
   - E `TkTag` "Tag a business that still says DM for price" → 5 turn-offs → tag 3 owners.
 - **Decisions & Gotchas:** Each set asks for a one-word/number reply (low effort = more comments). Text kept above y≈1500 and left of x≈920 so TikTok's caption and side buttons don't cover it. Provocation aimed at habits, never at named businesses or people.
 
+### 2026-12-24 - Client-site explainer video (personal portfolio sample)
+- **Goal:** A 30s narrated vertical video (no subtitles) walking through a sample portfolio site for a fashion stylist while promoting Atom Dive.
+- **Changes Made:** Built in the scratchpad only (the subject's photo and name stay out of the repo).
+  - Voice: Kokoro TTS (kokoro-onnx, model files from the GitHub releases), voice `af_heart`, speed 1.05. Each line is generated separately, so the video can be timed to it. Names are respelled phonetically for the voice only.
+  - Video: deterministic HTML with `R(t)`. Frames are stepped with Playwright with adaptive sub-frames for motion blur, then averaged and encoded with ffmpeg (1080×1920, 30fps, crf17).
+  - Motion: masked line reveals, photo wipe, count-up stats, staggered gallery and row reveals, curved cursor paths, click ripples, a WhatsApp chat pop-up that types and sends, a section rail, and a yellow wipe into the end card.
+  - Audio: voice, synthesized clicks and typing, and a very quiet pad.
+- **Decisions & Gotchas:**
+  - The owner rejected "AI-looking" design: no Inter, Bricolage, DM Sans, Space Grotesk, Manrope or tracked-mono labels, and no cream + terracotta, sage or purple gradients.
+  - The client site uses extended Archivo + Schibsted Grotesk, white/black + cobalt #1d3bff, and sharp corners.
+  - When injecting a site into a video page, watch for class-name clashes (`.k` and `.in` broke the layout).
+
