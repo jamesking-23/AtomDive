@@ -388,3 +388,13 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
   - Dark background on purpose, because the owner supplied the photo; the light-background preference doesn't apply.
   - The small line claims only what a website does ("showing your prices and taking orders at 2 a.m."), not answering customers.
 
+### 2026-12-24 - TikTok engagement carousels (5 sets × 3 slides)
+- **Goal:** Comment-bait photo posts worth paying TikTok Promote for.
+- **Changes Made:** `gen/tt.py` (+ `gen/wrapT.sh` for 1080×1920) builds 5 seamless 3-slide sets; PNGs in `marketing/posters/tiktok/`. Canvas rows from y 20189.
+  - A `TkHot` hot take: "No website? Then it's a hobby, not a business." → reasons → comment AGREE/DISAGREE.
+  - B `TkAB` WhatsApp status vs website → "Comment A or B".
+  - C `TkPrice` guess the price → blurred hint → reveal UGX 600,000.
+  - D `TkRate` rate 3 sample sites 1–10 → "comment your 3 scores", 1–10 scale runs across all slides.
+  - E `TkTag` "Tag a business that still says DM for price" → 5 turn-offs → tag 3 owners.
+- **Decisions & Gotchas:** Each set asks for a one-word/number reply (low effort = more comments). Text kept above y≈1500 and left of x≈920 so TikTok's caption and side buttons don't cover it. Provocation aimed at habits, never at named businesses or people.
+
