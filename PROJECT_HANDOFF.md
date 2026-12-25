@@ -410,3 +410,15 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
   - The client site uses extended Archivo + Schibsted Grotesk, white/black + cobalt #1d3bff, and sharp corners.
   - When injecting a site into a video page, watch for class-name clashes (`.k` and `.in` broke the layout).
 
+### 2026-12-25 - Explainer video re-cut to the owner's own voiceover
+- **Goal:** Replace the computer voice with the owner's recording (cleaned in Adobe Podcast) and re-time the video to it, using a simpler script.
+- **Changes Made:**
+  - Word timings come from offline speech-to-text: sherpa-onnx with the Parakeet TDT 0.6B int8 model, from the k2-fsa GitHub releases. Every animation is keyed to the spoken word.
+  - New intro: a terminal-style typed "~/atomdive" logo, then a kinetic headline ("We make websites for shops/hotels/schools & people").
+  - New end card: "Discount", with UGX 700,000 struck out and 350,000 slamming in; the phone-number groups appear as they're spoken.
+  - Final cut: 34s, 1080×1920. Kept in the scratchpad only.
+- **Decisions & Gotchas:**
+  - Voice notes come as .opus: convert them to WAV/MP3 with ffmpeg, because renaming the extension isn't enough.
+  - DeepFilterNet 0.5.6 needs a stub for `torchaudio.backend.common`, and its model zip has to be fetched from raw.githubusercontent.com.
+  - The owner now prefers cleaning voice in Adobe Podcast themselves.
+
