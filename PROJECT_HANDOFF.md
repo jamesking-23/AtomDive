@@ -422,3 +422,11 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
   - DeepFilterNet 0.5.6 needs a stub for `torchaudio.backend.common`, and its model zip has to be fetched from raw.githubusercontent.com.
   - The owner now prefers cleaning voice in Adobe Podcast themselves.
 
+### 2026-12-25 - Merry Christmas post
+- **Goal:** Holiday greeting post in the Atom Dive style.
+- **Changes Made:**
+  - `gen/xmas.py`: a Christmas tree built from 15 green "browser window" cards in rows of 1–5, with red and yellow baubles, yellow glowing lights, a yellow star and a laptop base as the trunk.
+  - "MERRY CHRISTMAS." headline, a thank-you line, and a footer with "& a big 2027." and the number.
+  - 1080×1350 on a light #f3f2ee background. Canvas row "Holiday" at y 32040. PNG at `marketing/posters/carousel/Xmas.png`.
+- **Decisions & Gotchas:** Labels use Archivo instead of mono, following the no-AI-fonts rule. Snow is kept out of the text areas.
+
