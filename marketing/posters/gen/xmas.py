@@ -45,7 +45,7 @@ for _ in range(110):
 b = snow
 b += ab(64, 58, f'<div style="width: 952px; display: flex; justify-content: space-between; align-items: center">{logo(K, R)}{lab("25 · 12 · 2026", R, 17)}</div>')
 b += ab(64, 150, f'<div style="font: 900 196px/0.84 Archivo, sans-serif; font-stretch: 66%; letter-spacing: -0.01em; text-transform: uppercase; color: {K}">Merry<br>Christmas<span style="color: {R}">.</span></div>')
-b += ab(700, 168, f'<div style="width: 316px; font: 600 25px/1.3 Archivo, sans-serif; letter-spacing: -0.01em; color: {K}; text-align: right">Thank you for trusting us with your websites this year.</div>')
+b += ab(700, 168, f'<div style="width: 316px; font: 600 25px/1.3 Archivo, sans-serif; letter-spacing: -0.01em; color: {K}; text-align: right">Thank you for trusting us this year.</div>')
 b += tree
 b += ab(64, 1190, f'<div style="width: 952px; border-top: 3px solid {K}; padding-top: 26px; display: flex; justify-content: space-between; align-items: center">'
        f'<div style="font: 900 64px/1 Archivo, sans-serif; font-stretch: 70%; text-transform: uppercase; color: {K}">& a big 2027<span style="color: {R}">.</span></div>'
