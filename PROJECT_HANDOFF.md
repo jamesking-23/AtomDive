@@ -442,3 +442,12 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
   - Applies the inspiration lessons (real-looking prop, what-you-get chips, few big words) without copying.
   - Blender renders need the feather mask (inset 40, blur 20), or the shadow plane shows a hard box edge.
 
+
+### 2026-12-27 - 3 new-year sample posts
+- **Goal:** Three more new-year posters, with no client or sample photos.
+- **Changes Made:** `gen/ny.py`, PNGs in `marketing/posters/newyear/`.
+  - NYGoals: yellow sticky note of "2027 goals". Three are ticked; "Get a website" is unticked, with a cursor about to click it.
+  - NYSearch: a phone showing a "salon near me" search. The competitors listed are fictional; one dashed slot reads "Your business?".
+  - NYReceipt: a receipt listing what's included, with a new-year discount bringing the total to UGX 350,000, plus a "50% off" stamp.
+  - Canvas boards at y 32240, x 2340, 3520 and 4700.
+- **Decisions & Gotchas:** Each post centres on one real-world object (sticky note, phone, receipt) rather than a laptop mockup. Archivo's narrowest width is 62, so long headlines need a smaller size, not more condensing.
