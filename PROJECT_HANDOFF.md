@@ -430,3 +430,15 @@ AI-agnostic source of truth for this repository. Read Section 1 for where things
   - 1080×1350 on a light #f3f2ee background. Canvas row "Holiday" at y 32040. PNG at `marketing/posters/carousel/Xmas.png`.
 - **Decisions & Gotchas:** Labels use Archivo instead of mono, following the no-AI-fonts rule. Snow is kept out of the text areas.
 
+### 2026-12-27 - "5 days to 2027" seasonal poster
+- **Goal:** A topical poster for 27 Dec: start the new year with your business online.
+- **Changes Made:**
+  - `gen/today.py`: "5 DAYS TO 2027." headline plus a tear-off calendar showing 1 January, and a line about starting 2027 online.
+  - A new Blender render (`bl3d/shotsAP.json`, space-grey laptop) of the redesigned portfolio sample, uploaded as a blob.
+  - Four black "what you get" chips (works on every phone, WhatsApp button, Google Maps, prices online).
+  - Discount line: 700,000 struck out, 350,000 shown. Contacts.
+  - Canvas board at x 1160, y 32240. The PNG isn't committed because it shows the portfolio subject's photo.
+- **Decisions & Gotchas:**
+  - Applies the inspiration lessons (real-looking prop, what-you-get chips, few big words) without copying.
+  - Blender renders need the feather mask (inset 40, blur 20), or the shadow plane shows a hard box edge.
+
